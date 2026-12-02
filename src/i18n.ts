@@ -8,7 +8,7 @@ type UI = {
   title: string; description: string; ogTitle: string; ogDescription: string; personDescription: string;
   role: string; projects: string; contacts: string; photoBtn: string; photoAlt: string; hint: string;
   open: string; close: string;
-  dock: { about: string; note: string; contatti: string; cv: string };
+  dock: { about: string; note: string; contatti: string };
   icons: Record<IconId, string>;
 };
 
@@ -24,8 +24,8 @@ export const ui: Record<Lang, UI> = {
     photoBtn: 'Metti la tua foto', photoAlt: 'Foto di Guido',
     hint: 'Trascina le icone. Clic per aprire. Puoi trascinare una tua foto sullo sfondo.',
     open: 'Apri', close: 'Chiudi',
-    dock: { about: 'Chi sono', note: 'Note: soft skill', contatti: 'Mail', cv: 'CV' },
-    icons: { gestionale: 'Gestionale Residence', agente: 'Agente IA', kela: 'Kela', arch: 'Architettura.png', note: 'Soft skill.txt', formazione: 'Formazione' },
+    dock: { about: 'Chi sono', note: 'Note: soft skill', contatti: 'Mail' },
+    icons: { gestionale: 'Gestionale Residence', agente: 'Agente IA', kela: 'Kela', portfolio: 'Questo portfolio', note: 'Soft skill.txt', formazione: 'Formazione' },
   },
   es: {
     label: 'Español', ogLocale: 'es_ES', clock: 'es-AR',
@@ -38,8 +38,8 @@ export const ui: Record<Lang, UI> = {
     photoBtn: 'Poné tu foto', photoAlt: 'Foto de Guido',
     hint: 'Arrastrá los íconos. Clic para abrir. Podés soltar una foto tuya en el fondo.',
     open: 'Abrir', close: 'Cerrar',
-    dock: { about: 'Sobre mí', note: 'Notas: soft skills', contatti: 'Mail', cv: 'CV' },
-    icons: { gestionale: 'Gestión Residence', agente: 'Agente IA', kela: 'Kela', arch: 'Arquitectura.png', note: 'Soft skills.txt', formazione: 'Formación' },
+    dock: { about: 'Sobre mí', note: 'Notas: soft skills', contatti: 'Mail' },
+    icons: { gestionale: 'Gestión Residence', agente: 'Agente IA', kela: 'Kela', portfolio: 'Este portfolio', note: 'Soft skills.txt', formazione: 'Formación' },
   },
   en: {
     label: 'English', ogLocale: 'en_GB', clock: 'en-GB',
@@ -52,7 +52,7 @@ export const ui: Record<Lang, UI> = {
     photoBtn: 'Add your photo', photoAlt: 'Photo of Guido',
     hint: 'Drag the icons. Click to open. You can drop a photo of yourself on the background.',
     open: 'Open', close: 'Close',
-    dock: { about: 'About me', note: 'Notes: soft skills', contatti: 'Mail', cv: 'CV' },
-    icons: { gestionale: 'Residence App', agente: 'AI Agent', kela: 'Kela', arch: 'Architecture.png', note: 'Soft skills.txt', formazione: 'Education' },
+    dock: { about: 'About me', note: 'Notes: soft skills', contatti: 'Mail' },
+    icons: { gestionale: 'Residence App', agente: 'AI Agent', kela: 'Kela', portfolio: 'This portfolio', note: 'Soft skills.txt', formazione: 'Education' },
   },
 };

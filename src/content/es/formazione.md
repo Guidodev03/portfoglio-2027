@@ -15,5 +15,5 @@ Fundamentos de Informática · Bases de datos · Backend · Mobile · Sistemas d
 
 ### 2.º año, en curso
 
-Frontend · Cloud Computing · Inteligencia Artificial · IA Avanzada
+Frontend · Cloud Computing · Inteligencia Artificial · IA Avanzada · Sistemas Operativos · Big Data ···
 

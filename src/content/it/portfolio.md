@@ -1,0 +1,25 @@
+---
+title: "Questo portfolio"
+order: 5
+---
+
+## Questo portfolio
+
+**Una scrivania nel browser.** Trascini le icone, apri le finestre e puoi mettere la tua foto come sfondo, che resta solo nel tuo browser. Volevo che conoscermi somigliasse più a curiosare in un computer che a leggere un CV.
+
+<div class="stats"><div><strong>3</strong><span>lingue: italiano, spagnolo e inglese</span></div><div><strong>2</strong><span>dipendenze: Astro e la sua sitemap</span></div></div>
+
+### Architettura
+
+- Astro genera un sito statico: una pagina per lingua (/it/, /es/, /en/).
+- Ogni finestra è un file Markdown. Per aggiungere un progetto scrivo un `.md`, senza toccare il codice.
+- Senza JavaScript si legge come una pagina normale, che è quello che vedono i motori di ricerca. Con JavaScript, lo stesso contenuto diventa finestre.
+- La scrivania è JavaScript puro, senza framework.
+- SEO nelle tre lingue: hreflang, Open Graph, dati strutturati e sitemap.
+- Ricorda la lingua scelta e, se cambi lingua, tiene aperta la stessa finestra.
+
+### Come l'ho costruito
+
+Con **AI Pair Programming**, come gli altri progetti. Io ho deciso cosa raccontare e come; l'IA mi ha aiutato a scrivere il codice e a rivedere i testi nelle tre lingue.
+
+<a class="btn" href="#gestionale" data-open="gestionale">Torna al primo progetto</a><a class="btn o" href="#contatti" data-open="contatti">Scrivimi</a>

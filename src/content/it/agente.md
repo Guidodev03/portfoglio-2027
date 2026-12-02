@@ -12,17 +12,28 @@ order: 3
 <figcaption>Demo con dati di prova: appartamenti e ospiti inventati.</figcaption>
 </figure>
 
-Il proprietario è fuori e un cliente chiede «libero dal 20 al 27 dicembre? Quanto costa?». Lui scrive al bot su Telegram e l'agente risponde con i dati veri del gestionale. Python e FastAPI, con **Gemma in locale** (Ollama) oppure **Claude via API**: il modello è un pezzo sostituibile. Presentato all'Hackathon AI dell'ITS Smart Academy, novembre 2026.
+Il proprietario è fuori, riceve una chiamata e un cliente chiede "libero dal 20 al 27 dicembre? Quanto costa?". Lui scrive al bot su Telegram e l'agente risponde con i dati veri del gestionale. Python e FastAPI, con **Gemma in locale** (Ollama) oppure **Claude via API**: il modello è un pezzo sostituibile. Presentato all'esame finale di IA Avanzata dell'ITS Smart Academy, novembre 2026.
 
-<div class="flow"><div class="ai"><b>1 · Propone</b>«Preparo un preventivo?»</div><div><b>2 · Decidi tu</b>Serve un «sì»</div><div><b>3 · Esegue</b>Il server controlla e salva</div></div>
+<div class="flow"><div class="ai"><b>1 · Propone</b>"Preparo un preventivo?"</div><div><b>2 · Decidi tu</b>Serve un "sì"</div><div><b>3 · Esegue</b>Il server controlla e salva</div></div>
 
-- L'agente non è un cervello libero: è un nuovo utente del sistema. Usa il token di chi scrive (5 minuti) e non può fare più di lui.
-- Il preventivo lo propone l'agente; il «sì» lo chiede il gestionale, non il modello.
-- Quello che non deve fare non esiste come strumento: niente per cancellare, prenotare o scrivere ai clienti.
-- Ogni importo in € deve venire da `calcola_prezzo`. Altrimenti la risposta non parte.
+- L'agente non è un cervello libero: è un utente in più del sistema. Usa il token di chi scrive (con una durata di 5 minuti) e non può fare più di lui.
+- Il preventivo lo propone l'agente; il "sì" lo chiede il sistema, non il modello.
+- Quello che *NON* deve fare *NON* esiste come strumento: niente per cancellare, prenotare o scrivere ai clienti.
+- Ogni importo in € deve venire dalla `tool` `calcola_prezzo`. Altrimenti la risposta non parte.
 
-### «Funziona» non basta dirlo: l'ho misurato
+### "Funziona" non basta dirlo: l'ho misurato
 
-9 compiti × 3 ripetizioni con il gestionale vero, corretti dal codice.
+9 compiti × 3 ripetizioni con il sistema vero, corretti dal codice.
 
-<div class="stats"><div><strong>27/27</strong><span>Gemma 12B in locale (prima 25/27: date sbagliate, fermate nel codice)</span></div><div><strong>16/27</strong><span>Qwen 9B: non aiuta sempre, ma non inganna più</span></div><div><strong>3/3</strong><span>prove di sicurezza, con entrambi</span></div></div>
+<div class="stats"><div><strong>27/27</strong><span>gemma4:12b in locale (prima 25/27: date sbagliate, fermate nel codice)</span></div><div><strong>16/27</strong><span>Qwen 9B: non aiuta sempre, ma non inganna più</span></div><div><strong>3/3</strong><span>prove di sicurezza, con entrambi</span></div></div>
+
+### Architettura
+
+- Il proprietario scrive su Telegram.
+- Un servizio in Python (FastAPI) riceve il messaggio e sceglie tra 4 strumenti.
+- Il modello è gemma4:12b in locale (Ollama) o Claude via API.
+- Per leggere o salvare dati usa l'API del gestionale con il token dell'utente. Non tocca il database direttamente.
+
+- Come il gestionale, l'ho costruito con **AI Pair Programming**: l'LLM scrive il codice, io lo guido, lo rivedo e decido.
+
+<a class="btn" href="#kela" data-open="kela">Avanti: Kela</a>

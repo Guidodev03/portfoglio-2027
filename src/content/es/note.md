@@ -5,12 +5,14 @@ order: 6
 
 ## Soft skills.txt
 
-**Decidir es el trabajo.** La IA escribe rápido; el valor está en decir qué tiene que hacer, qué nunca, y darse cuenta cuando se equivoca.
+**Adaptarme.** Dejé Argentina y empecé de nuevo en Italia: otro idioma, otra escuela, otra forma de trabajar. Aprendí a sentirme cómodo sin tener todo resuelto.
 
-**Aprender de errores de verdad.** La base de datos en el repositorio y la clave equivocada pasaron de verdad: de cada uno salió una regla.
+**Hablar tres idiomas.** Español de nacimiento, italiano todos los días, en clase y en la calle, e inglés que sigo mejorando.
 
-**Sacar también es una funcionalidad.** En el sistema de gestión, integración regional, subida de archivos, Ionic y Tailwind quedaron afuera. Menos cosas, menos riesgos.
+**Escuchar antes de proponer.** Kela nació de entender qué podía ver y qué no mi abuela. El sistema de gestión, de escuchar a dos personas que hacían todo a mano.
 
-**Responsabilidad.** Una IA que actúa pide permiso: cada cambio se confirma con un «sí».
+**Preguntar.** Prefiero preguntar dos veces que suponer una.
 
-**Escuchar a quien usa el software.** Cada sistema lo diseñé estudiando el caso junto con quien lo iba a usar. Kela es el ejemplo más claro: la usuaria es mi abuela, y partí de su caso y de sus estudios médicos (sordera y maculopatía) para decidir cómo tenía que verse cada pantalla.
+**Hacerme cargo.** Cuando me equivoco lo digo y lo arreglo. Un error a la vista se soluciona; uno escondido crece.
+
+**Jugar en equipo.** Juego al fútbol: un partido no lo gana uno solo.

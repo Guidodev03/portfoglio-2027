@@ -11,4 +11,4 @@ Di giorno studio Full Stack all'ITS di Fermo. Di notte dormo. Vengo dall'Argenti
 
 Cerco uno **stage o un primo lavoro** in un team dove si fanno domande prima di scrivere codice.
 
-<a class="btn" href="#gestionale" data-open="gestionale">Vedi il progetto</a><a class="btn o" href="#contatti" data-open="contatti">Contattami</a>
+<a class="btn" href="#gestionale" data-open="gestionale">Vedi i progetti</a><a class="btn o" href="#contatti" data-open="contatti">Contattami</a>

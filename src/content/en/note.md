@@ -5,12 +5,14 @@ order: 6
 
 ## Soft skills.txt
 
-**Deciding is the job.** AI writes fast; the value is in saying what it must do, what it must never do, and noticing when it's wrong.
+**Adapting.** I left Argentina and started over in Italy: a new language, a new school, a new way of working. I learned to be comfortable without having everything figured out.
 
-**Learning from real mistakes.** The database in the repo and the wrong key really happened: each one became a rule.
+**Speaking three languages.** Spanish by birth, Italian every day, in class and on the street, and English that I keep improving.
 
-**Removing is a feature.** Regional integration, uploads, Ionic, Tailwind: gone. Fewer things, fewer risks.
+**Listening before proposing.** Kela came from understanding what my grandmother could and couldn't see. The management app came from listening to two people who did everything by hand.
 
-**Accountability.** An AI that acts asks for permission: every change is confirmed with a “yes”.
+**Asking.** I'd rather ask twice than assume once.
 
-**Listening to the people who use the software.** <span class="ph">[To write: how you gathered the owners' requests.]</span>
+**Owning my mistakes.** When I get something wrong, I say so and fix it. A visible mistake gets solved; a hidden one grows.
+
+**Playing as a team.** I play football: no one wins a match alone.

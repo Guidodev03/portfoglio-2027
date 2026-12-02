@@ -62,8 +62,8 @@ html.js .content{display:none}
 .doc p,.doc li{color:var(--mid);margin:0 0 10px}
 .doc ul{padding-left:18px;margin:0}
 .doc b,.doc strong{color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
-.stats div{background:#fafafb;padding:12px 14px}.stats strong{display:block;font-size:24px;letter-spacing:-.02em}.stats span{font-size:12px;color:var(--mid);line-height:1.35;display:block}
+.stats{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.stats div{flex:1 1 150px;background:#fafafb;padding:12px 14px}.stats strong{display:block;font-size:24px;letter-spacing:-.02em}.stats span{font-size:12px;color:var(--mid);line-height:1.35;display:block}
 .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .flow div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mid)}.flow div b{display:block;font-size:14px}
 .flow .ai{border-style:dashed;border-color:#9aa8ff;background:#f5f6ff}
@@ -78,7 +78,7 @@ html.js .content{display:none}
 .win header{cursor:default}
 .hint{display:none}
 .bar .role,#ph-btn,#clock{display:none}.bar{gap:14px}
-.stats,.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 
 /* Video demo: i file vanno in public/video/ (agente.mp4/.jpg, gestionale.mp4/.jpg) */

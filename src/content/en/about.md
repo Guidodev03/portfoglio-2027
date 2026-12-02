@@ -11,4 +11,4 @@ By day I study Full Stack development at ITS in Fermo, Italy. By night I sleep. 
 
 I'm looking for an **internship or a first job** on a team that asks questions before writing code.
 
-<a class="btn" href="#gestionale" data-open="gestionale">See the project</a><a class="btn o" href="#contatti" data-open="contatti">Get in touch</a>
+<a class="btn" href="#gestionale" data-open="gestionale">See the projects</a><a class="btn o" href="#contatti" data-open="contatti">Get in touch</a>

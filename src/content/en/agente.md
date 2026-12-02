@@ -12,17 +12,28 @@ order: 3
 <figcaption>Demo with test data: made-up apartments and guests.</figcaption>
 </figure>
 
-The owner is out and a customer asks “free from 20 to 27 December? How much?”. The owner messages the bot on Telegram and the agent answers with real data from the management app. Python and FastAPI, with **Gemma running locally** (Ollama) or **Claude via API**: the model is a swappable part. Presented at the ITS Smart Academy AI Hackathon, November 2026.
+The owner is out, gets a phone call, and a customer asks “free from 20 to 27 December? How much?”. The owner messages the bot on Telegram and the agent answers with real data from the system. Python and FastAPI, with **Gemma running locally** (Ollama) or **Claude via API**: the model is a swappable part. Presented at my Advanced AI final exam at ITS Smart Academy, November 2026.
 
 <div class="flow"><div class="ai"><b>1 · Proposes</b>“Shall I prepare a quote?”</div><div><b>2 · You decide</b>It needs a “yes”</div><div><b>3 · Executes</b>The server checks and saves</div></div>
 
-- The agent isn't a free-roaming brain: it's one more user of the system. It uses the sender's token (5 minutes) and can't do more than they can.
-- The agent proposes the quote; the app asks for the “yes”, not the model.
-- What it must not do doesn't exist as a tool: nothing to delete, book or message customers.
-- Every € amount must come from `calcola_prezzo`. Otherwise the reply isn't sent.
+- The agent isn't a free-roaming brain: it's one more user of the system. It uses the sender's token (valid for 5 minutes) and can't do more than they can.
+- The agent proposes the quote; the system asks for the “yes”, not the model.
+- What it must *NOT* do does *NOT* exist as a tool: nothing to delete, book or message customers.
+- Every € amount must come from the `calcola_prezzo` `tool`. Otherwise the reply isn't sent.
 
 ### Saying “it works” isn't enough: I measured it
 
-9 tasks × 3 runs against the real app, graded by code.
+9 tasks × 3 runs against the real system, graded by code.
 
-<div class="stats"><div><strong>27/27</strong><span>Gemma 12B, local (was 25/27: wrong dates, stopped in code)</span></div><div><strong>16/27</strong><span>Qwen 9B: not always helpful, but no longer misleading</span></div><div><strong>3/3</strong><span>security tests, both models</span></div></div>
+<div class="stats"><div><strong>27/27</strong><span>gemma4:12b, local (was 25/27: wrong dates, stopped in code)</span></div><div><strong>16/27</strong><span>Qwen 9B: not always helpful, but no longer misleading</span></div><div><strong>3/3</strong><span>security tests, both models</span></div></div>
+
+### Architecture
+
+- The owner writes on Telegram.
+- A Python service (FastAPI) receives the message and picks one of 4 tools.
+- The model is gemma4:12b running locally (Ollama) or Claude via API.
+- To read or save data it uses the management app's API with the user's token. It never touches the database directly.
+
+- Like the management app, I built it with **AI Pair Programming**: the LLM writes the code, I steer it, review it and decide.
+
+<a class="btn" href="#kela" data-open="kela">Next: Kela</a>

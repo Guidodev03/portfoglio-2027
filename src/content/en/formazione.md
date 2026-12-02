@@ -5,6 +5,8 @@ order: 7
 
 ## Education
 
+**Tertiary diploma (Argentina)** · Networks and Infrastructure · 2021 – 2022
+
 **ITS Smart Academy, Fermo (Italy)** · Full Stack Developer · 2025 – 2027
 
 ### Year 1
@@ -13,4 +15,4 @@ Computer Science Fundamentals · Databases · Backend · Mobile · Business Info
 
 ### Year 2, in progress
 
-Frontend · Cloud Computing (AWS, Digital Ocean) · Artificial Intelligence · Advanced AI
+Frontend · Cloud Computing · Artificial Intelligence · Advanced AI · Operating Systems · Big Data ···
