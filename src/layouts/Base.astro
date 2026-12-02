@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import { LANGS, ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const site = Astro.site!;
+const url = (p: string) => new URL(p, site).href;
+const canonical = url(`/${lang}/`);
+const ogImage = url('/og-image.png');
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Guido Verini',
+  url: canonical,
+  image: ogImage,
+  jobTitle: 'Full Stack Developer',
+  description: t.personDescription,
+  nationality: { '@type': 'Country', name: 'Argentina' },
+  knowsLanguage: ['es', 'it', 'en'],
+  alumniOf: { '@type': 'EducationalOrganization', name: 'ITS Smart Academy', address: { '@type': 'PostalAddress', addressLocality: 'Fermo', addressCountry: 'IT' } },
+  address: { '@type': 'PostalAddress', addressLocality: 'Fermo', addressCountry: 'IT' },
+  knowsAbout: ['React', 'TypeScript', 'Node.js', 'Express', 'SQLite', 'Python', 'FastAPI', 'Docker', 'Claude API', 'Ollama', 'AI agents'],
+  // TODO: i tuoi profili
+  sameAs: ['https://github.com/Guidodev03', 'https://www.linkedin.com/in/TUO-PROFILO'],
+};
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script is:inline>document.documentElement.classList.add('js')</script>
+
+<title>{t.title}</title>
+<meta name="description" content={t.description}>
+<meta name="author" content="Guido Verini">
+<link rel="canonical" href={canonical}>
+{LANGS.map((l) => <link rel="alternate" hreflang={l} href={url(`/${l}/`)}>)}
+<link rel="alternate" hreflang="x-default" href={url('/')}>
+<meta name="theme-color" content="#d9d9dc">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="profile">
+<meta property="og:locale" content={t.ogLocale}>
+{LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ui[l].ogLocale}>)}
+<meta property="og:site_name" content="Guido Verini">
+<meta property="og:title" content={t.ogTitle}>
+<meta property="og:description" content={t.ogDescription}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="profile:first_name" content="Guido">
+<meta property="profile:last_name" content="Verini">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" set:html={JSON.stringify(person)} />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<slot />
+</body>
+</html>

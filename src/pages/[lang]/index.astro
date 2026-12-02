@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Desktop from '../../components/Desktop.astro';
+import { LANGS, ui, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+
+// Ogni finestra è un file .md in src/content/<lingua>/. Il nome del file è l'id (#agente).
+const files = import.meta.glob('../../content/*/*.md', { eager: true }) as Record<string, any>;
+const windows = Object.entries(files)
+  .filter(([path]) => path.includes(`/content/${lang}/`))
+  .map(([path, mod]) => ({ id: path.split('/').pop()!.replace('.md', ''), ...mod.frontmatter, Content: mod.Content }))
+  .sort((a, b) => a.order - b.order);
+---
+<Base lang={lang}>
+  <Desktop lang={lang} />
+  <!-- Contenuti: senza JS (e per i motori di ricerca) si leggono come una pagina normale -->
+  <main class="content">
+    <nav class="langs plain">
+      {LANGS.map((l) => <a href={`/${l}/`} hreflang={l} lang={l} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{ui[l].label}</a>)}
+    </nav>
+    {windows.map(({ id, title, Content }) => (
+      <article id={id} class="doc" data-title={title}><Content /></article>
+    ))}
+  </main>
+</Base>

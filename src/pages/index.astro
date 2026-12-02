@@ -1,0 +1,28 @@
+---
+// La radice "/" sceglie la lingua: prima quella scelta in passato, poi quella del browser, altrimenti italiano.
+// Le pagine /it/ /es/ /en/ non reindirizzano mai: così Google le indicizza tutte.
+import { LANGS, ui } from '../i18n';
+const site = Astro.site!;
+---
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guido Verini · Full Stack Developer</title>
+<meta name="description" content={ui.it.description}>
+{LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}/`, site).href}>)}
+<link rel="alternate" hreflang="x-default" href={new URL('/', site).href}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script is:inline define:vars={{ LANGS }}>
+  const saved = localStorage.getItem('lang');
+  const nav = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase());
+  const pick = LANGS.includes(saved) ? saved : nav.find((l) => LANGS.includes(l)) || 'it';
+  location.replace('/' + pick + '/' + location.hash);
+</script>
+<style>body{font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{margin:0 .6em}</style>
+</head>
+<body>
+  <p>{LANGS.map((l) => <a href={`/${l}/`} hreflang={l} lang={l}>{ui[l].label}</a>)}</p>
+</body>
+</html>

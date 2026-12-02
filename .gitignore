@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+package-lock.json
+
+# Vídeos y audio pesados (GitHub rechaza archivos >100MB)
+video/
+public/video/*.mp4
+public/video/*.mp3

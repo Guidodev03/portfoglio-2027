@@ -1,0 +1,87 @@
+/* VOICE occasion, playful but tidy: a portfolio you explore like a computer desktop
+   IDEA Guido's desktop: each project is a file you drag and open
+   PICTURE full-screen grey backdrop (his photo when he drops one in), scattered file icons, a dock
+   COLOUR light grey #d9d9dc ground, white windows, ink #111, selection blue #2f6fec
+   TYPE Inter only
+   LAYOUT laptop: free-floating icons over the backdrop, windows open centred; phone: icon grid, windows full width */
+:root{color-scheme:light;--ink:#111113;--mid:#55565c;--line:#e2e2e6;--sel:#2f6fec}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:15px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#d9d9dc}
+
+/* Senza JS: il desktop sparisce e i contenuti si leggono come una pagina normale */
+html:not(.js) #desk{display:none}
+.content{max-width:680px;margin:0 auto;padding:40px 20px 80px}
+.content > article{background:#fff;border-radius:14px;padding:22px 26px 26px;margin:0 0 20px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+html.js body{overflow:hidden;user-select:none}
+html.js .content{display:none}
+
+#desk{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#f1f1f3 0%,#d4d4d8 60%,#b9b9be 100%)}
+#photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.05);opacity:0;transition:opacity .6s}
+#photo.on{opacity:1}
+.name{position:absolute;left:50%;top:50%;translate:-50% -55%;text-align:center;pointer-events:none;color:rgba(17,17,19,.1);font-weight:700;letter-spacing:-.06em;line-height:.85;font-size:clamp(90px,19vw,300px);white-space:nowrap}
+#photo.on~.name{display:none}
+
+.bar{position:absolute;top:0;left:0;right:0;height:30px;display:flex;align-items:center;gap:20px;padding:0 max(14px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.55);backdrop-filter:blur(14px);font-size:13px;z-index:900;white-space:nowrap}
+.bar h1{font-size:13px;font-weight:700;margin:0;line-height:1}
+.bar .sp{flex:1}.bar span{color:#333}
+.langs{display:flex;gap:2px}
+.langs a{color:#333;text-decoration:none;font-size:12px;font-weight:500;padding:1px 5px;border-radius:4px}
+.langs a:hover,.langs a:focus-visible{color:var(--sel)}
+.langs a[aria-current]{background:rgba(17,17,19,.08);font-weight:700}
+.langs.plain{justify-content:flex-end;margin:0 0 16px}.langs.plain a{font-size:14px}
+.bar button{all:unset;cursor:pointer;color:#333}.bar button:hover,.bar button:focus-visible{color:var(--sel)}
+
+.ic{opacity:0}.ic.on{opacity:1}
+.ic{position:absolute;width:118px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:default;touch-action:none;z-index:10;border:0;background:none;padding:0;font:inherit;color:inherit}
+.ic .th{width:62px;height:48px;border-radius:8px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.14);border:2px solid transparent}
+.ic .lb{font-size:12px;font-weight:500;color:#1d1d20;padding:1px 6px;border-radius:4px;text-align:center;line-height:1.3;text-shadow:0 1px 2px rgba(255,255,255,.8)}
+.ic.sel .th{border-color:rgba(47,111,236,.5);background-clip:padding-box}
+.ic.sel .lb{background:var(--sel);color:#fff;text-shadow:none}
+.ic:focus-visible{outline:none}.ic:focus-visible .lb{outline:2px solid var(--sel)}
+
+.dock{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));translate:-50% 0;display:flex;gap:8px;padding:8px;border-radius:20px;background:rgba(255,255,255,.5);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);z-index:900}
+.dock button{all:unset;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:transform .15s;position:relative}
+.dock button:hover,.dock button:focus-visible{transform:translateY(-6px) scale(1.08)}
+.dock button::after{content:attr(aria-label);position:absolute;bottom:58px;left:50%;translate:-50% 0;background:#111;color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.dock button:hover::after,.dock button:focus-visible::after{opacity:1}
+.dock .sep{width:1px;background:rgba(0,0,0,.15);margin:6px 2px}
+
+.win{position:absolute;width:min(620px,calc(100vw - 32px));max-height:calc(100vh - 140px);display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.08);overflow:hidden;user-select:text;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+.win header{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f4f4f6;border-bottom:1px solid var(--line);cursor:grab;touch-action:none;user-select:none}
+.win header b{flex:1;text-align:center;font-size:13px;font-weight:600;margin-right:44px}
+.win .x{all:unset;width:13px;height:13px;border-radius:9px;background:#ff5f57;cursor:pointer;display:grid;place-items:center}
+.win .x:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.win i.d{width:13px;height:13px;border-radius:9px;background:#d6d6da}
+.win .bd{padding:22px 26px 26px;overflow:auto}
+
+/* Contenuto dei documenti: uguale nelle finestre e nella versione senza JS */
+.doc h2{font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
+.doc h3{font-size:15px;margin:18px 0 6px}
+.doc p,.doc li{color:var(--mid);margin:0 0 10px}
+.doc ul{padding-left:18px;margin:0}
+.doc b,.doc strong{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.stats div{background:#fafafb;padding:12px 14px}.stats strong{display:block;font-size:24px;letter-spacing:-.02em}.stats span{font-size:12px;color:var(--mid);line-height:1.35;display:block}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.flow div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mid)}.flow div b{display:block;font-size:14px}
+.flow .ai{border-style:dashed;border-color:#9aa8ff;background:#f5f6ff}
+.ph{background:#fff1cc;color:#7a5200;border-radius:4px;padding:0 3px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:9px;background:#111;color:#fff;text-decoration:none;font-weight:600;font-size:14px;margin:4px 6px 0 0;border:0;cursor:pointer;font-family:inherit}
+.btn.o{background:#fff;color:#111;border:1px solid #cfcfd4}
+.hint{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:22px;font-size:12px;color:rgba(17,17,19,.55);z-index:5;max-width:220px}
+
+@media (max-width:700px){
+.name{font-size:24vw;top:36%}
+.win{left:8px!important;top:38px!important;width:calc(100vw - 16px);max-height:calc(100vh - 130px)}
+.win header{cursor:default}
+.hint{display:none}
+.bar .role,#ph-btn,#clock{display:none}.bar{gap:14px}
+.stats,.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+/* Video demo: i file vanno in public/video/ (agente.mp4/.jpg, gestionale.mp4/.jpg) */
+.video{margin:12px 0 16px}
+.video video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#121214;object-fit:contain}
+.video figcaption{font-size:12px;color:var(--mid);margin-top:6px}
