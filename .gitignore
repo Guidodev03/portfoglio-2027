@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+package-lock.json
+
+# Vídeos originales sin comprimir (los comprimidos viven en public/video/)
+/video/
