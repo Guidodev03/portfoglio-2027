@@ -1,11 +1,11 @@
 ---
 title: "Soft skills.txt"
-order: 6
+order: 7
 ---
 
 ## Soft skills.txt
 
-**Adaptarme.** Dejé Argentina y empecé de nuevo en Italia: otro idioma, otra escuela, otra forma de trabajar. Aprendí a sentirme cómodo sin tener todo resuelto.
+**Adaptarme.** Dejé Argentina y en enero de 2024 empecé de nuevo en Italia: otro idioma, otra escuela, otra forma de trabajar. Aprendí a sentirme cómodo sin tener todo resuelto.
 
 **Hablar tres idiomas.** Español de nacimiento, italiano todos los días, en clase y en la calle, e inglés que sigo mejorando.
 
@@ -15,4 +15,4 @@ order: 6
 
 **Hacerme cargo.** Cuando me equivoco lo digo y lo arreglo. Un error a la vista se soluciona; uno escondido crece.
 
-**Jugar en equipo.** Juego al fútbol: un partido no lo gana uno solo.
+**Jugar en equipo.** Juego al fútbol desde los 5 años: un partido no lo gana uno solo.

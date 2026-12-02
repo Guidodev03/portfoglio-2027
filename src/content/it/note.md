@@ -1,11 +1,11 @@
 ---
 title: "Soft skill.txt"
-order: 6
+order: 7
 ---
 
 ## Soft skill.txt
 
-**Adattarmi.** Ho lasciato l'Argentina e ho ricominciato in Italia: un'altra lingua, un'altra scuola, un altro modo di lavorare. Ho imparato a stare a mio agio anche senza avere tutto risolto.
+**Adattarmi.** Ho lasciato l'Argentina e a gennaio 2024 ho ricominciato in Italia: un'altra lingua, un'altra scuola, un altro modo di lavorare. Ho imparato a stare a mio agio anche senza avere tutto risolto.
 
 **Parlare tre lingue.** Spagnolo di nascita, italiano tutti i giorni, in aula e per strada, e inglese che continuo a migliorare.
 
@@ -15,4 +15,4 @@ order: 6
 
 **Assumermi le responsabilità.** Quando sbaglio lo dico e lo sistemo. Un errore visibile si risolve; uno nascosto cresce.
 
-**Giocare in squadra.** Gioco a calcio: una partita non la vince uno solo.
+**Giocare in squadra.** Gioco a calcio da quando ho 5 anni: una partita non la vince uno solo.

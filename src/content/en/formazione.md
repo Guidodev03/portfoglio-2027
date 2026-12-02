@@ -1,6 +1,6 @@
 ---
 title: "Education"
-order: 7
+order: 8
 ---
 
 ## Education
