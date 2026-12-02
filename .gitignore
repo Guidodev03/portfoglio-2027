@@ -4,7 +4,5 @@ dist/
 .DS_Store
 package-lock.json
 
-# Vídeos y audio pesados (GitHub rechaza archivos >100MB)
-video/
-public/video/*.mp4
-public/video/*.mp3
+# Vídeos originales sin comprimir (los comprimidos viven en public/video/)
+/video/
