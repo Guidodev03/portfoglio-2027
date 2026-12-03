@@ -17,11 +17,11 @@ Il proprietario è fuori, riceve una chiamata e un cliente chiede "libero dal 20
 <div class="flow"><div class="ai"><b>1 · Propone</b>"Preparo un preventivo?"</div><div><b>2 · Decidi tu</b>Serve un "sì"</div><div><b>3 · Esegue</b>Il server controlla e salva</div></div>
 
 - L'agente non è un cervello libero: è un utente in più del sistema. Usa il token di chi scrive (con una durata di 5 minuti) e non può fare più di lui.
-- Il preventivo lo propone l'agente; il "sì" lo chiede il sistema, non il modello.
+- Il preventivo lo propone l'agente; il «sì» lo chiede il sistema, non il modello.
 - Quello che *NON* deve fare *NON* esiste come strumento: niente per cancellare, prenotare o scrivere ai clienti.
 - Ogni importo in € deve venire dalla `tool` `calcola_prezzo`. Altrimenti la risposta non parte.
 
-### "Funziona" non basta dirlo: l'ho misurato
+### «Funziona» non basta dirlo: l'ho misurato
 
 9 compiti × 3 ripetizioni con il sistema vero, corretti dal codice.
 
@@ -34,6 +34,8 @@ Il proprietario è fuori, riceve una chiamata e un cliente chiede "libero dal 20
 - Il modello è gemma4:12b in locale (Ollama) o Claude via API.
 - Per leggere o salvare dati usa l'API del gestionale con il token dell'utente. Non tocca il database direttamente.
 
-- Come il gestionale, l'ho costruito con **AI Pair Programming**: l'LLM scrive il codice, io lo guido, lo rivedo e decido.
+### Come l'ho costruito
+
+Ho deciso io i limiti dell'agente: quali strumenti esistono e quali no, quando serve il «sì» del proprietario e da dove devono arrivare i prezzi. Poi l'ho misurato con compiti ripetuti, invece di fidarmi di una demo. Il codice nasce in **AI Pair Programming**, come il gestionale: l'LLM implementa, io definisco, rivedo e decido.
 
 <a class="btn" href="#kela" data-open="kela">Avanti: Kela</a>

@@ -20,6 +20,6 @@ order: 5
 
 ### Come l'ho costruito
 
-Con **AI Pair Programming**, come gli altri progetti. Io ho deciso cosa raccontare e come; l'IA mi ha aiutato a scrivere il codice e a rivedere i testi nelle tre lingue.
+Ho deciso io cosa raccontare e come. L'IA, in **AI Pair Programming** come negli altri progetti, mi ha aiutato a scrivere il codice e a rivedere i testi nelle tre lingue.
 
 <a class="btn" href="#gestionale" data-open="gestionale">Torna al primo progetto</a><a class="btn o" href="#contatti" data-open="contatti">Scrivimi</a>

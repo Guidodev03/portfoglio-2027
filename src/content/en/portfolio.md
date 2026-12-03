@@ -20,6 +20,6 @@ order: 5
 
 ### How I built it
 
-With **AI Pair Programming**, like my other projects. I decided what to say and how; the AI helped me write the code and review the texts in all three languages.
+I decided what to say and how. The AI, in **AI Pair Programming** as in my other projects, helped me write the code and review the texts in all three languages.
 
 <a class="btn" href="#gestionale" data-open="gestionale">Back to the first project</a><a class="btn o" href="#contatti" data-open="contatti">Get in touch</a>
