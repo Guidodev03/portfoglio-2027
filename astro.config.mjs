@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   // TODO: il tuo dominio. Serve per canonical, hreflang, Open Graph e sitemap.
-  site: 'https://TUO-DOMINIO.it',
+  site: 'https://guidoverini.com',
   trailingSlash: 'always',
   integrations: [
     sitemap({
