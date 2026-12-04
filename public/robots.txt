@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: sostituisci TUO-DOMINIO.it
 Sitemap: https://guidoverini.com/sitemap-index.xml
