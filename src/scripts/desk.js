@@ -59,14 +59,6 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { const top = Object.
 // Link diretti: /#agente apre la finestra dell'agente
 addEventListener('hashchange', () => openWin(location.hash.slice(1)));
 
-// --- Foto propria: trascinata o scelta, resta solo in questo browser ---
-const photo = document.getElementById('photo'), pin = document.getElementById('ph-in');
-function setPhoto(file) { if (!file || !file.type.startsWith('image/')) return; const r = new FileReader(); r.onload = () => { photo.style.backgroundImage = `url("${r.result}")`; photo.classList.add('on'); }; r.readAsDataURL(file); }
-document.getElementById('ph-btn').addEventListener('click', () => pin.click());
-pin.addEventListener('change', () => setPhoto(pin.files[0]));
-desk.addEventListener('dragover', e => e.preventDefault());
-desk.addEventListener('drop', e => { e.preventDefault(); setPhoto(e.dataTransfer.files[0]); });
-
 // --- Lingua: ricorda la scelta e mantiene la finestra aperta (#agente) ---
 document.querySelectorAll('[data-lang]').forEach(a => a.addEventListener('click', () => {
   localStorage.setItem('lang', a.dataset.lang);
