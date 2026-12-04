@@ -7,7 +7,7 @@ order: 1
 
 Sei entrato nel mio computer. Fai pure come a casa tua: trascina le icone, apri i file, curiosa. Non c'è niente di rotto (ho già fatto i test).
 
-Di giorno studio Full Stack all'ITS di Fermo. Di notte dormo. Vengo dall'Argentina, parlo spagnolo, italiano e un *pochito* di inglese, e gioco a calcio (come tutti gli argentini, ahah).
+Di giorno studio Full Stack all'ITS di Fermo. Di notte mi aggiorno sulle nuove tecnologie. Sono argentino: lo spagnolo è la mia lingua madre, parlo italiano e un *pochito* di inglese. E faccio anche sport: sì, hai indovinato... calcio.
 
 Cerco uno **stage come sviluppatore** in un team dove si fanno domande prima di scrivere codice.
 

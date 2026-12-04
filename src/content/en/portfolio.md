@@ -5,7 +5,7 @@ order: 5
 
 ## This portfolio
 
-**A desktop in your browser.** Drag the icons, open windows and drop in your own photo as the background; it stays only in your browser. I wanted getting to know me to feel more like poking around someone's computer than reading a CV.
+**A desktop in your browser.** Drag the icons and open windows, just like on a computer desktop. I wanted getting to know me to feel more like poking around someone's computer than reading a CV.
 
 <div class="stats"><div><strong>3</strong><span>languages: English, Spanish and Italian</span></div><div><strong>2</strong><span>dependencies: Astro and its sitemap</span></div></div>
 

@@ -12,7 +12,7 @@ order: 3
 <figcaption>Demo con datos de prueba: apartamentos y huéspedes inventados.</figcaption>
 </figure>
 
-El dueño está afuera, recibe una llamada, y un cliente pregunta "¿libre del 20 al 27 de diciembre? ¿Cuánto sale?". Él le escribe al bot por Telegram y el agente contesta con los datos reales del sistema. Python y FastAPI, con **Gemma en local** (Ollama) o **Claude por API**: el modelo es una pieza intercambiable. Presentado en mi examen final de IA Avanzada del ITS Smart Academy, noviembre de 2026.
+El dueño está afuera, recibe una llamada, y un cliente pregunta «¿libre del 20 al 27 de diciembre? ¿Cuánto sale?». Él le escribe al bot por Telegram y el agente contesta con los datos reales del sistema. Python y FastAPI, con **Gemma en local** (Ollama) o **Claude por API**: el modelo es una pieza intercambiable. Presentado en mi examen final de IA Avanzada del ITS Smart Academy, noviembre de 2026.
 
 <div class="flow"><div class="ai"><b>1 · Propone</b>«¿Preparo un presupuesto?»</div><div><b>2 · Decidís vos</b>Hace falta un «sí»</div><div><b>3 · Ejecuta</b>El servidor controla y guarda</div></div>
 

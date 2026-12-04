@@ -7,7 +7,7 @@ order: 1
 
 Entraste en mi compu. Estás en tu casa: arrastrá los íconos, abrí los archivos, chusmeá. No hay nada roto (ya corrí los tests).
 
-De día estudio Full Stack en el ITS de Fermo, en Italia. De noche duermo. Soy argentino, hablo español, italiano y un poquito de inglés, y juego al fútbol (como todo argentino, jaja).
+De día estudio Full Stack en el ITS de Fermo, en Italia. De noche me pongo al día con tecnologías nuevas. Soy argentino: el español es mi lengua materna, hablo italiano y un poquito de inglés. Y también hago deporte: sí, adivinaste... fútbol.
 
 Busco un **stage como desarrollador** en un equipo donde se hagan preguntas antes de escribir código.
 

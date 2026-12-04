@@ -5,7 +5,7 @@ order: 5
 
 ## Questo portfolio
 
-**Una scrivania nel browser.** Trascini le icone, apri le finestre e puoi mettere la tua foto come sfondo, che resta solo nel tuo browser. Volevo che conoscermi somigliasse più a curiosare in un computer che a leggere un CV.
+**Una scrivania nel browser.** Trascini le icone e apri le finestre, come sul desktop di un computer. Volevo che conoscermi somigliasse più a curiosare in un computer che a leggere un CV.
 
 <div class="stats"><div><strong>3</strong><span>lingue: italiano, spagnolo e inglese</span></div><div><strong>2</strong><span>dipendenze: Astro e la sua sitemap</span></div></div>
 

@@ -14,9 +14,9 @@ Two people, twenty apartments, everything done by hand until June. Today it's **
 
 ### How I built it
 
-**What I did:** I spent two months talking with the two people who run the residence, decided what was needed, how the system should behave and what must never happen, and checked every result. The code is written in AI Pair Programming with Claude: I define and review, the AI implements. Every decision became a test: an invented price isn't fixed by saying “please” in the prompt, it's fixed by a check that prevents it.
+**What I did:** for two months I talked with the two people who run the residence, decided what was needed, how the system should behave and what must never happen, and checked every result. The code comes from AI Pair Programming with Claude: I define and review, the AI implements. Every decision became a test: an invented price isn't fixed by saying “please” in the prompt, it's fixed by a check that prevents it.
 
-Fixing is half the job: 99 of the 382 commits are fixes. In July I ran a security review based on the OWASP Top 10 together with an LLM: I found and closed 7 vulnerabilities, 2 of them critical. Since it went into production I review it once a month, or whenever needed, to update its libraries.
+Fixing is half the job: 99 of the 382 commits are fixes. In July I ran a security review based on the OWASP Top 10 together with an LLM: I found and closed 7 vulnerabilities, 2 of them critical. Since it went into production I check it once a month, or whenever needed, to update the libraries.
 
 ### Architecture
 

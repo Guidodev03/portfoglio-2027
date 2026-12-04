@@ -34,6 +34,6 @@ Each person transcribes **their own voice** on their own device and the text rea
 
 ### How I built it
 
-I designed it around what my grandmother can actually see, and I decide what must and must not happen. Big changes went in layers: idea, plan, agents that implement and others that review, and finally a PR that I review. Nothing reaches production without that review, even with green tests. For visual changes I set up a Playwright script that screenshots the app in all 4 colour schemes and flags undersized buttons and console errors. The code is written in **AI Pair Programming**: the AI implements, I define, review and decide.
+I designed it around what my grandmother can see, and I decide what must and must not happen. Big changes went in layers: idea, plan, agents that implement and others that review, and finally a PR that I review. Nothing reaches production without that review, even with green tests. For visual changes I set up a Playwright script that screenshots the app in all 4 colour schemes and flags undersized buttons and console errors. The code comes from **AI Pair Programming**: the AI implements, I define, review and decide.
 
 <a class="btn" href="https://nonna.company" target="_blank" rel="noopener">Try Kela</a><a class="btn o" href="#portfolio" data-open="portfolio">Next: this portfolio</a>

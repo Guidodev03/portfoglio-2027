@@ -5,7 +5,7 @@ order: 5
 
 ## Este portfolio
 
-**Un escritorio en el navegador.** Arrastrás los íconos, abrís ventanas y podés poner tu foto de fondo, que se queda solo en tu navegador. Quería que conocerme se pareciera más a chusmear una compu que a leer un CV.
+**Un escritorio en el navegador.** Arrastrás los íconos y abrís ventanas, como en el escritorio de una compu. Quería que conocerme se pareciera más a chusmear una compu que a leer un CV.
 
 <div class="stats"><div><strong>3</strong><span>idiomas: español, italiano e inglés</span></div><div><strong>2</strong><span>dependencias: Astro y su sitemap</span></div></div>
 
