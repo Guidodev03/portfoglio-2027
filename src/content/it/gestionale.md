@@ -14,7 +14,7 @@ Due persone, venti appartamenti, tutto a mano fino a giugno. Oggi è **in produz
 
 ### Come l'ho costruito
 
-**Quello che ho fatto io:** per due mesi ho parlato con le due persone che gestiscono il residence, ho deciso cosa serviva, come doveva comportarsi il sistema e cosa non doveva succedere mai, e ho verificato ogni risultato. Il codice nasce in AI Pair Programming con Claude: io definisco e reviso, l'IA implementa. Ogni decisione è diventata un test: un prezzo inventato non si risolve con «per favore» nel prompt, si risolve con un controllo che lo impedisce.
+**Quello che ho fatto io:** per due mesi ho parlato con le due persone che gestiscono il residence, ho deciso cosa serviva, come doveva comportarsi il sistema e cosa non doveva succedere mai, e ho verificato ogni risultato. Il codice nasce in AI Pair Programming con Claude: io definisco e reviso, l'IA implementa. Ogni decisione è diventata un test: un prezzo inventato non si risolve con "per favore" nel prompt, si risolve con un controllo che lo impedisce.
 
 Sistemare è metà del lavoro: 99 commit su 382 sono correzioni. A luglio ho fatto una revisione di sicurezza basata su OWASP Top 10 insieme a un LLM: ho trovato e chiuso 7 vulnerabilità, 2 critiche. Da quando è in produzione lo controllo una volta al mese, o quando serve, per aggiornare le librerie.
 

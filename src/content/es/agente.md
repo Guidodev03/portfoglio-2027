@@ -12,16 +12,16 @@ order: 3
 <figcaption>Demo con datos de prueba: apartamentos y huéspedes inventados.</figcaption>
 </figure>
 
-El dueño está afuera, recibe una llamada, y un cliente pregunta «¿libre del 20 al 27 de diciembre? ¿Cuánto sale?». Él le escribe al bot por Telegram y el agente contesta con los datos reales del sistema. Python y FastAPI, con **Gemma en local** (Ollama) o **Claude por API**: el modelo es una pieza intercambiable. Presentado en mi examen final de IA Avanzada del ITS Smart Academy, noviembre de 2026.
+El dueño está afuera, recibe una llamada, y un cliente pregunta "¿libre del 20 al 27 de diciembre? ¿Cuánto sale?". Él le escribe al bot por Telegram y el agente contesta con los datos reales del sistema. Python y FastAPI, con **Gemma en local** (Ollama) o **Claude por API**: el modelo es una pieza intercambiable. Presentado en mi examen final de IA Avanzada del ITS Smart Academy, noviembre de 2026.
 
-<div class="flow"><div class="ai"><b>1 · Propone</b>«¿Preparo un presupuesto?»</div><div><b>2 · Decidís vos</b>Hace falta un «sí»</div><div><b>3 · Ejecuta</b>El servidor controla y guarda</div></div>
+<div class="flow"><div class="ai"><b>1 · Propone</b>"¿Preparo un presupuesto?"</div><div><b>2 · Decidís vos</b>Hace falta un "sí"</div><div><b>3 · Ejecuta</b>El servidor controla y guarda</div></div>
 
 - El agente no es un cerebro libre: es un usuario más del sistema. Usa el token de quien escribe (con una duración de 5 minutos) y no puede hacer más que él.
-- El presupuesto lo propone el agente; el «sí» lo pide el sistema, no el modelo.
+- El presupuesto lo propone el agente; el "sí" lo pide el sistema, no el modelo.
 - Lo que *NO* tiene que hacer *NO* existe como herramienta: nada para borrar, reservar ni escribirle a clientes.
 - Todo importe en € tiene que salir de la `tool` `calcola_prezzo`. Si no, la respuesta no sale.
 
-### Decir «funciona» no alcanza: lo medí
+### Decir "funciona" no alcanza: lo medí
 
 9 tareas × 3 repeticiones contra el sistema real, corregidas por código.
 
@@ -36,6 +36,6 @@ El dueño está afuera, recibe una llamada, y un cliente pregunta «¿libre del 
 
 ### Cómo lo construí
 
-Decidí yo los límites del agente: qué herramientas existen y cuáles no, cuándo hace falta el «sí» del dueño y de dónde tienen que salir los precios. Después lo medí con tareas repetidas, en lugar de confiar en una demo. El código nace en **AI Pair Programming**, igual que el sistema de gestión: el LLM implementa, yo defino, reviso y decido.
+Decidí yo los límites del agente: qué herramientas existen y cuáles no, cuándo hace falta el "sí" del dueño y de dónde tienen que salir los precios. Después lo medí con tareas repetidas, en lugar de confiar en una demo. El código nace en **AI Pair Programming**, igual que el sistema de gestión: el LLM implementa, yo defino, reviso y decido.
 
 <a class="btn" href="#kela" data-open="kela">Siguiente: Kela</a>
