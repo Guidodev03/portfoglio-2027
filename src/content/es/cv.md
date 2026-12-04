@@ -5,6 +5,6 @@ order: 10
 
 ## CV.pdf
 
-Mi currículum en PDF (en italiano).
+Mi currículum en PDF.
 
-<a href="/cvGuidoVerini-it.pdf" download>Descargar CV</a> · <a href="/cvGuidoVerini-it.pdf" target="_blank" rel="noopener">Ver en el navegador</a>
+<a href="/cvGuidoVerini-es.pdf" download>Descargar CV</a> · <a href="/cvGuidoVerini-es.pdf" target="_blank" rel="noopener">Ver en el navegador</a>
