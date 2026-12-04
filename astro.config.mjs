@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // TODO: il tuo dominio. Serve per canonical, hreflang, Open Graph e sitemap.
+  // Serve per canonical, hreflang, Open Graph e sitemap.
   site: 'https://guidoverini.com',
   trailingSlash: 'always',
   integrations: [
