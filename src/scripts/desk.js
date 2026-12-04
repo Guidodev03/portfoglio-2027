@@ -73,5 +73,5 @@ tick(); setInterval(tick, 20000);
 // --- Finestra iniziale ---
 const start = location.hash.slice(1);
 if (start) openWin(start);
-else if (!phone()) setTimeout(() => openWin('about'), 500);
+else if (!phone()) setTimeout(() => openWin('about'), 2500);
 }
