@@ -23,8 +23,7 @@ const person = {
   alumniOf: { '@type': 'EducationalOrganization', name: 'ITS Smart Academy', address: { '@type': 'PostalAddress', addressLocality: 'Fermo', addressCountry: 'IT' } },
   address: { '@type': 'PostalAddress', addressLocality: 'Fermo', addressCountry: 'IT' },
   knowsAbout: ['React', 'TypeScript', 'Node.js', 'Express', 'SQLite', 'Python', 'FastAPI', 'Docker', 'Claude API', 'Ollama', 'AI agents'],
-  // TODO: i tuoi profili
-  sameAs: ['https://github.com/Guidodev03', 'https://www.linkedin.com/in/TUO-PROFILO'],
+  sameAs: ['https://github.com/Guidodev03', 'https://www.linkedin.com/in/guido-verini-b040691a5/'],
 };
 ---
 <!doctype html>
@@ -53,6 +52,7 @@ const person = {
 <meta property="og:image" content={ogImage}>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={t.photoAlt}>
 <meta property="profile:first_name" content="Guido">
 <meta property="profile:last_name" content="Verini">
 <meta name="twitter:card" content="summary_large_image">
