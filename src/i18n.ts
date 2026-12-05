@@ -15,9 +15,9 @@ type UI = {
 export const ui: Record<Lang, UI> = {
   it: {
     label: 'Italiano', ogLocale: 'it_IT', clock: 'it-IT',
-    title: 'Guido Verini – Full Stack Developer',
-    description: "Guido Verini, Full Stack Developer a Porto Sant'Elpidio, ITS Smart Academy. Un gestionale in produzione, un agente IA su Telegram e Kela. Cerco uno stage.",
-    ogTitle: 'Guido Verini · Full Stack Developer',
+    title: 'Guido Daniel Verini – Full Stack Developer',
+    description: "Guido Daniel Verini, Full Stack Developer a Porto Sant'Elpidio, ITS Smart Academy. Un gestionale in produzione, un agente IA su Telegram e Kela. Cerco uno stage.",
+    ogTitle: 'Guido Daniel Verini · Full Stack Developer',
     ogDescription: 'Un gestionale in produzione, un agente IA che chiede permesso e videochiamate con sottotitoli dal vivo. Portfolio da esplorare come un desktop.',
     personDescription: 'Studente Full Stack Developer. Ha portato in produzione un gestionale per un residence e costruito un agente IA su Telegram e Kela, videochiamate con sottotitoli dal vivo.',
     role: 'Full Stack Developer', projects: 'Progetti', contacts: 'Contatti',
@@ -29,9 +29,9 @@ export const ui: Record<Lang, UI> = {
   },
   es: {
     label: 'Español', ogLocale: 'es_ES', clock: 'es-AR',
-    title: 'Guido Verini – Full Stack Developer',
-    description: 'Guido Verini, Full Stack Developer en el ITS Smart Academy de Fermo (Italia). Sistema de gestión en producción, agente IA en Telegram y Kela. Busco un stage.',
-    ogTitle: 'Guido Verini · Full Stack Developer',
+    title: 'Guido Daniel Verini – Full Stack Developer',
+    description: 'Guido Daniel Verini, Full Stack Developer en el ITS Smart Academy de Fermo (Italia). Sistema de gestión en producción, agente IA en Telegram y Kela. Busco un pasantias.',
+    ogTitle: 'Guido Daniel Verini · Full Stack Developer',
     ogDescription: 'Un sistema de gestión en producción, un agente IA que pide permiso y videollamadas con subtítulos en vivo. Un portfolio para explorar como un escritorio.',
     personDescription: 'Estudiante Full Stack Developer. Llevó a producción un sistema de gestión para un residence y construyó un agente IA en Telegram y Kela, videollamadas con subtítulos en vivo.',
     role: 'Full Stack Developer', projects: 'Proyectos', contacts: 'Contacto',
@@ -43,9 +43,9 @@ export const ui: Record<Lang, UI> = {
   },
   en: {
     label: 'English', ogLocale: 'en_GB', clock: 'en-GB',
-    title: 'Guido Verini – Full Stack Developer',
-    description: 'Guido Verini, Full Stack Developer at ITS Smart Academy in Fermo, Italy. Management app in production, Telegram AI agent and Kela. Looking for an internship.',
-    ogTitle: 'Guido Verini · Full Stack Developer',
+    title: 'Guido Daniel Verini – Full Stack Developer',
+    description: 'Guido Daniel Verini, Full Stack Developer at ITS Smart Academy in Fermo, Italy. Management app in production, Telegram AI agent and Kela. Looking for an internship.',
+    ogTitle: 'Guido Daniel Verini · Full Stack Developer',
     ogDescription: 'A management app in production, an AI agent that asks for permission and video calls with live captions. A portfolio you explore like a desktop.',
     personDescription: 'Full Stack Developer student. Shipped a management app for a holiday residence to production, built an AI agent on Telegram and Kela, video calls with live captions.',
     role: 'Full Stack Developer', projects: 'Projects', contacts: 'Contact',

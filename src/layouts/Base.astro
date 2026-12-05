@@ -14,7 +14,7 @@ const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': url('/#guido'),
-  name: 'Guido Verini',
+  name: 'Guido Daniel Verini',
   url: url('/'),
   mainEntityOfPage: canonical,
   image: ogImage,
@@ -38,7 +38,7 @@ const person = {
 
 <title>{t.title}</title>
 <meta name="description" content={t.description}>
-<meta name="author" content="Guido Verini">
+<meta name="author" content="Guido Daniel Verini">
 <link rel="canonical" href={canonical}>
 {LANGS.map((l) => <link rel="alternate" hreflang={l} href={url(`/${l}/`)}>)}
 <link rel="alternate" hreflang="x-default" href={url('/')}>
@@ -48,7 +48,7 @@ const person = {
 <meta property="og:type" content="profile">
 <meta property="og:locale" content={t.ogLocale}>
 {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ui[l].ogLocale}>)}
-<meta property="og:site_name" content="Guido Verini">
+<meta property="og:site_name" content="Guido Daniel Verini">
 <meta property="og:title" content={t.ogTitle}>
 <meta property="og:description" content={t.ogDescription}>
 <meta property="og:url" content={canonical}>

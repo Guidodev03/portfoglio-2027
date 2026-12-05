@@ -9,7 +9,7 @@ order: 8
 
 **ITS Smart Academy, Fermo (Italia)** · Full Stack Developer · 2025 – 2027
 
-### 1.er año
+### 1.º año
 
 Fundamentos de Informática · Bases de datos · Backend · Mobile · Sistemas de Información Empresarial · Transformación Digital · DevOps · Ciberseguridad · GDPR y AI Act · Human Skills
 
