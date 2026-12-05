@@ -7,8 +7,8 @@ Portfolio in tre lingue: [italiano](https://guidoverini.com/it/), [español](htt
 ## Progetti
 
 - [Gestionale Residence](https://guidoverini.com/it/#gestionale): gestionale in produzione per un residence di 20 appartamenti (calendario, arrivi e partenze, pulizie, preventivi, tariffe a scaglioni, email automatiche). Stack: React, TypeScript, Vite, Node.js, Express, JWT, SQLite, Docker. Revisione di sicurezza OWASP Top 10: 7 vulnerabilità chiuse, 2 critiche.
-- [Agente IA su Telegram](https://guidoverini.com/it/#agente): agente che risponde con i dati veri del gestionale (gia in produzione) e chiede il "sì" del proprietario prima di agire. Stack: Python, FastAPI, Gemma in locale con Ollama oppure Claude via API. Misurato su 9 compiti × 3 ripetizioni: 27/27 con gemma4:12b. Presentato all'esame di IA Avanzata dell'ITS Smart Academy, novembre 2026.
-- [Kela](https://guidoverini.com/it/#kela): videochiamate con sottotitoli dal vivo, grandi e ad alto contrasto, per persone sorde o ipovedenti. Sto lavorando in migliorare la interfaccia e anche in nuove features Demo: https://nonna.company. Stack: Next.js, React, TypeScript, Tailwind, Supabase, Daily.co, Deepgram, Vercel.
+- [Agente IA su Telegram](https://guidoverini.com/it/#agente): agente che risponde con i dati veri del gestionale (già in produzione) e chiede il "sì" del proprietario prima di agire. Stack: Python, FastAPI, Gemma in locale con Ollama oppure Claude via API. Misurato su 9 compiti × 3 ripetizioni: 27/27 con gemma4:12b. Presentato all'esame di IA Avanzata dell'ITS Smart Academy, novembre 2026.
+- [Kela](https://guidoverini.com/it/#kela): videochiamate con sottotitoli dal vivo, grandi e ad alto contrasto, per persone sorde o ipovedenti. Sto lavorando per migliorare l'interfaccia e su nuove funzionalità. Demo: https://nonna.company. Stack: Next.js, React, TypeScript, Tailwind, Supabase, Daily.co, Deepgram, Vercel.
 - [Questo portfolio](https://guidoverini.com/it/#portfolio): sito statico in Astro, tre lingue, una scrivania con finestre in JavaScript puro.
 
 ## CV
