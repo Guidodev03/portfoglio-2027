@@ -1,0 +1,24 @@
+# Guido Daniel Verini
+
+> Guido Daniel Verini è un Full Stack Developer junior a Porto Sant'Elpidio (FM), Italia. Studia Full Stack Developer all'ITS Smart Academy di Fermo (2025–2027) e cerca uno stage come sviluppatore. Lavora con React, TypeScript, Node.js, Python e agenti IA, in AI Pair Programming: lui definisce, rivede e decide, l'IA implementa. Parla spagnolo (madrelingua), italiano e inglese di base.
+
+Portfolio in tre lingue: [italiano](https://guidoverini.com/it/), [español](https://guidoverini.com/es/), [English](https://guidoverini.com/en/).
+
+## Progetti
+
+- [Gestionale Residence](https://guidoverini.com/it/#gestionale): gestionale in produzione per un residence di 20 appartamenti (calendario, arrivi e partenze, pulizie, preventivi, tariffe a scaglioni, email automatiche). Stack: React, TypeScript, Vite, Node.js, Express, JWT, SQLite, Docker. Revisione di sicurezza OWASP Top 10: 7 vulnerabilità chiuse, 2 critiche.
+- [Agente IA su Telegram](https://guidoverini.com/it/#agente): agente che risponde con i dati veri del gestionale (già in produzione) e chiede il "sì" del proprietario prima di agire. Stack: Python, FastAPI, Gemma in locale con Ollama oppure Claude via API. Misurato su 9 compiti × 3 ripetizioni: 27/27 con gemma4:12b. Presentato all'esame di IA Avanzata dell'ITS Smart Academy, novembre 2026.
+- [Kela](https://guidoverini.com/it/#kela): videochiamate con sottotitoli dal vivo, grandi e ad alto contrasto, per persone sorde o ipovedenti. Sto lavorando per migliorare l'interfaccia e su nuove funzionalità. Demo: https://nonna.company. Stack: Next.js, React, TypeScript, Tailwind, Supabase, Daily.co, Deepgram, Vercel.
+- [Questo portfolio](https://guidoverini.com/it/#portfolio): sito statico in Astro, tre lingue, una scrivania con finestre in JavaScript puro.
+
+## CV
+
+- [CV in italiano (PDF)](https://guidoverini.com/cvGuidoVerini-it.pdf)
+- [CV en español (PDF)](https://guidoverini.com/cvGuidoVerini-es.pdf)
+- [CV in English (PDF)](https://guidoverini.com/cvGuidoVerini-en.pdf)
+
+## Contatti
+
+- Email: guidodev03@gmail.com
+- GitHub: https://github.com/Guidodev03
+- LinkedIn: https://www.linkedin.com/in/guido-verini-b040691a5/
