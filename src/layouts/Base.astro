@@ -13,16 +13,19 @@ const ogImage = url('/og-image.png');
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': url('/#guido'),
   name: 'Guido Verini',
-  url: canonical,
+  url: url('/'),
+  mainEntityOfPage: canonical,
   image: ogImage,
+  email: 'mailto:guidodev03@gmail.com',
   jobTitle: 'Full Stack Developer',
   description: t.personDescription,
   nationality: { '@type': 'Country', name: 'Argentina' },
   knowsLanguage: ['es', 'it', 'en'],
-  alumniOf: { '@type': 'EducationalOrganization', name: 'ITS Smart Academy', address: { '@type': 'PostalAddress', addressLocality: 'Fermo', addressCountry: 'IT' } },
-  address: { '@type': 'PostalAddress', addressLocality: 'Fermo', addressCountry: 'IT' },
-  knowsAbout: ['React', 'TypeScript', 'Node.js', 'Express', 'SQLite', 'Python', 'FastAPI', 'Docker', 'Claude API', 'Ollama', 'AI agents'],
+  alumniOf: { '@type': 'EducationalOrganization', name: 'ITS Smart Academy', address: { '@type': 'PostalAddress', addressLocality: 'Fermo', addressRegion: 'FM', addressCountry: 'IT' } },
+  address: { '@type': 'PostalAddress', addressLocality: "Porto Sant'Elpidio", addressRegion: 'FM', addressCountry: 'IT' },
+  knowsAbout: ['React', 'TypeScript', 'Next.js', 'Node.js', 'Express', 'SQLite', 'Supabase', 'Python', 'FastAPI', 'Docker', 'Astro', 'Claude API', 'Ollama', 'AI agents'],
   sameAs: ['https://github.com/Guidodev03', 'https://www.linkedin.com/in/guido-verini-b040691a5/'],
 };
 ---
