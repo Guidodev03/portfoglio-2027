@@ -7,7 +7,6 @@ const { lang } = Astro.props;
 const t = ui[lang];
 ---
 <div id="desk" data-close={t.close} data-clock={t.clock}>
-  <div id="photo" class="on" role="img" aria-label={t.photoAlt} style="background-image:url(/fondo.jpg)"></div>
   <div class="name" aria-hidden="true">Guido<br>Verini</div>
   <div class="bar">
     <h1>Guido Daniel Verini</h1><span class="role">{t.role}</span>
