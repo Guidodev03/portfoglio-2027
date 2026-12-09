@@ -23,7 +23,7 @@ function place(ic, i) {
 }
 addEventListener('resize', () => ICONS.forEach(place));
 function select(b) { if (sel) sel.classList.remove('sel'); sel = b; if (b) b.classList.add('sel'); }
-desk.addEventListener('pointerdown', e => { if (e.target === desk || e.target.id === 'photo' || e.target.classList.contains('name')) select(null); });
+desk.addEventListener('pointerdown', e => { if (e.target === desk || e.target.classList.contains('name')) select(null); });
 
 // --- Finestre: il contenuto viene dagli <article> in <main>, indicizzabili dai motori di ricerca ---
 const wins = {};

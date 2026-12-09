@@ -1,6 +1,6 @@
 /* VOICE occasion, playful but tidy: a portfolio you explore like a computer desktop
    IDEA Guido's desktop: each project is a file you drag and open
-   PICTURE full-screen grey backdrop (his photo when he drops one in), scattered file icons, a dock
+   PICTURE full-screen grey backdrop, scattered file icons, a dock
    COLOUR light grey #d9d9dc ground, white windows, ink #111, selection blue #2f6fec
    TYPE Inter only
    LAYOUT laptop: free-floating icons over the backdrop, windows open centred; phone: icon grid, windows full width */
@@ -17,14 +17,7 @@ html.js body{overflow:hidden;user-select:none}
 html.js .content{display:none}
 
 #desk{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#f1f1f3 0%,#d4d4d8 60%,#b9b9be 100%)}
-#photo{position:absolute;inset:0;background-size:cover;background-position:center 20%;filter:grayscale(0) contrast(1.05);opacity:0;transition:opacity .6s}
-#photo.on{opacity:1}
-/* Con la foto di sfondo le etichette prendono una pillola chiara, per leggersi anche sopra la maglia scura */
-#photo.on~.ic .lb{background:rgba(255,255,255,.82);text-shadow:none;backdrop-filter:blur(6px)}
-#photo.on~.ic.sel .lb{background:var(--sel)}
 .name{position:absolute;left:50%;top:50%;translate:-50% -55%;text-align:center;pointer-events:none;color:rgba(17,17,19,.1);font-weight:700;letter-spacing:-.06em;line-height:.85;font-size:clamp(90px,19vw,300px);white-space:nowrap}
-#photo.on~.name{display:none}
-#photo.on~.hint{background:rgba(255,255,255,.82);color:#333;padding:4px 8px;border-radius:6px;backdrop-filter:blur(6px)}
 
 .bar{position:absolute;top:0;left:0;right:0;height:30px;display:flex;align-items:center;gap:20px;padding:0 max(14px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.55);backdrop-filter:blur(14px);font-size:13px;z-index:900;white-space:nowrap}
 .bar h1{font-size:13px;font-weight:700;margin:0;line-height:1}
@@ -83,7 +76,6 @@ html.js .content{display:none}
 .hint{display:none}
 .bar .role,#clock{display:none}.bar{gap:14px}
 .flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-#photo{background-position:center}
 }
 
 /* Video demo: i file vanno in public/video/ (agente.mp4/.jpg, gestionale.mp4/.jpg) */
