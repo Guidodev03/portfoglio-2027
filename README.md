@@ -98,3 +98,7 @@ I decided what to say and how to say it. AI helped me write the code and review 
 I'm a Full Stack Developer student at ITS Smart Academy (Fermo, Italy) and I'm **looking for an internship**.
 
 [guidoverini.com](https://guidoverini.com) · [LinkedIn](https://www.linkedin.com/in/guido-verini-b040691a5/) · [GitHub](https://github.com/Guidodev03) · CV: [IT](https://guidoverini.com/cvGuidoVerini-it.pdf) · [ES](https://guidoverini.com/cvGuidoVerini-es.pdf) · [EN](https://guidoverini.com/cvGuidoVerini-en.pdf)
+
+## License
+
+The code is [MIT](LICENSE): feel free to learn from it or use the desktop as a starting point. My personal content (texts, photos, CVs, videos and logo) is not included in that license; see [LICENSE](LICENSE) for details.
