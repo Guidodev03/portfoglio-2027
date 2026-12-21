@@ -6,7 +6,7 @@ export type Lang = (typeof LANGS)[number];
 type UI = {
   label: string; ogLocale: string; clock: string;
   title: string; description: string; ogTitle: string; ogDescription: string; personDescription: string;
-  role: string; projects: string; contacts: string; photoAlt: string; hint: string;
+  role: string; school: string; pitch: string; available: string; projects: string; contacts: string; photoAlt: string; hint: string;
   open: string; close: string;
   dock: { about: string; note: string; contatti: string; cv: string };
   icons: Record<IconId, string>;
@@ -20,7 +20,7 @@ export const ui: Record<Lang, UI> = {
     ogTitle: 'Guido Daniel Verini · Full Stack Developer',
     ogDescription: 'Un gestionale in produzione, un agente IA che chiede permesso e videochiamate con sottotitoli dal vivo. Portfolio da esplorare come un desktop.',
     personDescription: 'Studente Full Stack Developer. Ha portato in produzione un gestionale per un residence e costruito un agente IA su Telegram e Kela, videochiamate con sottotitoli dal vivo.',
-    role: 'Full Stack Developer', projects: 'Progetti', contacts: 'Contatti',
+    role: 'Full Stack Developer', school: 'ITS Smart Academy, Fermo', pitch: 'Cerco uno stage', available: 'Disponibile da febbraio–marzo 2027', projects: 'Progetti', contacts: 'Contatti',
     photoAlt: 'Foto di Guido',
     hint: 'Trascina le icone. Clic per aprire.',
     open: 'Apri', close: 'Chiudi',
@@ -34,7 +34,7 @@ export const ui: Record<Lang, UI> = {
     ogTitle: 'Guido Daniel Verini · Full Stack Developer',
     ogDescription: 'Un sistema de gestión en producción, un agente IA que pide permiso y videollamadas con subtítulos en vivo. Un portfolio para explorar como un escritorio.',
     personDescription: 'Estudiante Full Stack Developer. Llevó a producción un sistema de gestión para un residence y construyó un agente IA en Telegram y Kela, videollamadas con subtítulos en vivo.',
-    role: 'Full Stack Developer', projects: 'Proyectos', contacts: 'Contacto',
+    role: 'Full Stack Developer', school: 'ITS Smart Academy, Fermo (Italia)', pitch: 'Busco un stage', available: 'Disponible desde febrero–marzo 2027', projects: 'Proyectos', contacts: 'Contacto',
     photoAlt: 'Foto de Guido',
     hint: 'Arrastrá los íconos. Clic para abrir.',
     open: 'Abrir', close: 'Cerrar',
@@ -48,7 +48,7 @@ export const ui: Record<Lang, UI> = {
     ogTitle: 'Guido Daniel Verini · Full Stack Developer',
     ogDescription: 'A management app in production, an AI agent that asks for permission and video calls with live captions. A portfolio you explore like a desktop.',
     personDescription: 'Full Stack Developer student. Shipped a management app for a holiday residence to production, built an AI agent on Telegram and Kela, video calls with live captions.',
-    role: 'Full Stack Developer', projects: 'Projects', contacts: 'Contact',
+    role: 'Full Stack Developer', school: 'ITS Smart Academy, Fermo (Italy)', pitch: 'Looking for an internship', available: 'Available from February–March 2027', projects: 'Projects', contacts: 'Contact',
     photoAlt: 'Photo of Guido',
     hint: 'Drag the icons. Click to open.',
     open: 'Open', close: 'Close',

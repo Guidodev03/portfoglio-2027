@@ -9,6 +9,8 @@ order: 8
 
 **ITS Smart Academy, Fermo** · Full Stack Developer · 2025 – 2027
 
+**Disponibile per lo stage da febbraio–marzo 2027** · diploma nel 2027, dopo lo stage
+
 ### 1° anno
 
 Fondamenti di Informatica · Basi di dati · Backend · Mobile · Sistemi Informativi Aziendali · Digital Transformation · DevOps · Cybersecurity · GDPR e AI Act · Human Skills
