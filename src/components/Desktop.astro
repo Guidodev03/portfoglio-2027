@@ -18,14 +18,7 @@ const t = ui[lang];
     </nav>
     <span id="clock"></span>
   </div>
-  <section class="pitch">
-    <p class="pitch-who"><strong>{t.role}</strong> · {t.school}</p>
-    <p class="pitch-ask"><span class="dot" aria-hidden="true"></span>{t.pitch} · {t.available}</p>
-    <p class="pitch-cta">
-      <button type="button" class="btn" data-open="gestionale">{t.projects}</button>
-      <button type="button" class="btn ghost" data-open="cv">{t.dock.cv}</button>
-    </p>
-  </section>
+  <button type="button" class="postit" data-open="cv"><span>{t.pitch}</span><small>{t.available}</small></button>
   <p class="hint">{t.hint}</p>
 
   {ICONS.map((ic) => (

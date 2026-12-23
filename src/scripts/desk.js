@@ -19,7 +19,12 @@ ICONS.forEach((ic, i) => {
 function place(ic, i) {
   if (ic.moved) return;
   if (phone()) { const col = i % 3, row = Math.floor(i / 3), w = (innerWidth - 16) / 3; ic.el.style.left = (8 + col * w + (w - 118) / 2) + 'px'; ic.el.style.top = (innerHeight * .44 + row * 100) + 'px'; }
-  else { ic.el.style.left = Math.round(ic.x * (innerWidth - 118)) + 'px'; ic.el.style.top = Math.round(40 + ic.y * (innerHeight - 220)) + 'px'; }
+  else {
+    ic.el.style.left = Math.round(ic.x * (innerWidth - 118)) + 'px'; ic.el.style.top = Math.round(40 + ic.y * (innerHeight - 220)) + 'px';
+    // Se l'icona finisce sotto il post-it, la spostiamo appena sotto
+    const pi = desk.querySelector('.postit');
+    if (pi) { const p = pi.getBoundingClientRect(), r = ic.el.getBoundingClientRect(); if (r.right > p.left && r.left < p.right && r.bottom > p.top && r.top < p.bottom) ic.el.style.top = Math.round(p.bottom + 16) + 'px'; }
+  }
 }
 addEventListener('resize', () => ICONS.forEach(place));
 function select(b) { if (sel) sel.classList.remove('sel'); sel = b; if (b) b.classList.add('sel'); }
@@ -55,6 +60,8 @@ function openWin(id) {
 }
 bindOpeners(document.querySelector('.bar'));
 bindOpeners(document.querySelector('.dock'));
+const postit = desk.querySelector('.postit');
+if (postit) postit.addEventListener('click', () => openWin(postit.dataset.open));
 addEventListener('keydown', e => { if (e.key === 'Escape') { const top = Object.entries(wins).sort((a, b) => b[1].style.zIndex - a[1].style.zIndex)[0]; if (top) { top[1].remove(); delete wins[top[0]]; } } });
 // Link diretti: /#agente apre la finestra dell'agente
 addEventListener('hashchange', () => openWin(location.hash.slice(1)));
