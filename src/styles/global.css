@@ -67,13 +67,6 @@ html.js .content{display:none}
 .ph{background:#fff1cc;color:#7a5200;border-radius:4px;padding:0 3px}
 .btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:9px;background:#111;color:#fff;text-decoration:none;font-weight:600;font-size:14px;margin:4px 6px 0 0;border:0;cursor:pointer;font-family:inherit}
 .btn.o{background:#fff;color:#111;border:1px solid #cfcfd4}
-.pitch{position:absolute;top:44px;left:50%;translate:-50% 0;text-align:center;z-index:5;width:min(520px,calc(100vw - 24px))}
-.pitch p{margin:0}
-.pitch-who{font-size:15px;color:#1d1d20}
-.pitch-ask{display:inline-flex;align-items:center;gap:8px;margin-top:6px!important;font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-.pitch-ask .dot{width:8px;height:8px;border-radius:50%;background:#1fa463}
-.pitch-cta{margin-top:8px!important}
-.pitch .btn{min-height:36px;font-size:13px}
 .btn.ghost{background:#fff;color:#111;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
 .hint{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:22px;font-size:12px;color:rgba(17,17,19,.55);z-index:5;max-width:220px}
 
@@ -82,7 +75,6 @@ html.js .content{display:none}
 .win{left:8px!important;top:38px!important;width:calc(100vw - 16px);max-height:calc(100vh - 130px)}
 .win header{cursor:default}
 .hint{display:none}
-.pitch{top:40px}.pitch-who{font-size:14px}
 .bar .role,#clock{display:none}.bar{gap:14px}
 .flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
@@ -91,3 +83,9 @@ html.js .content{display:none}
 .video{margin:12px 0 16px}
 .video video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#121214;object-fit:contain}
 .video figcaption{font-size:12px;color:var(--mid);margin-top:6px}
+.postit{all:unset;box-sizing:border-box;position:absolute;right:max(4vw,24px);top:66px;z-index:6;width:200px;padding:16px 16px 18px;background:#ffe27a;color:#3b3000;box-shadow:0 10px 22px rgba(0,0,0,.14);rotate:2.5deg;cursor:pointer;font:600 16px/1.25 Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:6px;transition:rotate .2s}
+.postit small{font-weight:400;font-size:13px;color:#5a4a00}
+.postit:hover,.postit:focus-visible{rotate:0deg}
+.postit:focus-visible{outline:2px solid var(--sel);outline-offset:3px}
+@media (max-width:700px){.postit{right:16px;top:44px;width:156px;padding:10px 12px 12px;font-size:13px}.postit small{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.postit{transition:none}}
