@@ -1,0 +1,11 @@
+{
+  // Sito statico: Cloudflare serve solo i file di ./dist, senza adapter Astro.
+  // Avere questo file evita la configurazione automatica di `wrangler deploy`,
+  // che installava @astrojs/cloudflare e faceva fallire la build.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfoglio-2027",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
