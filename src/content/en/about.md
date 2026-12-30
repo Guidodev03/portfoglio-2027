@@ -11,4 +11,4 @@ By day I study Full Stack development at ITS in Fermo, Italy. By night I catch u
 
 I'm looking for a **developer internship** on a team where I can learn from more experienced developers while working on real projects.
 
-<a class="btn" href="#gestionale" data-open="gestionale">See the projects</a><a class="btn o" href="#contatti" data-open="contatti">Get in touch</a>
+<a class="btn" href="#gestionale" data-show="projects">See the projects</a><a class="btn o" href="#contatti" data-open="contatti">Get in touch</a>

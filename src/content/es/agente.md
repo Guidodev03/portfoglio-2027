@@ -38,4 +38,4 @@ El dueño está afuera, recibe una llamada, y un cliente pregunta "¿libre del 2
 
 Decidí yo los límites del agente: qué herramientas existen y cuáles no, cuándo hace falta el "sí" del dueño y de dónde tienen que salir los precios. Después lo medí con tareas repetidas, en lugar de confiar en una demo. El código nace en **AI Pair Programming**, igual que el sistema de gestión: el LLM implementa, yo defino, reviso y decido.
 
-<a class="btn" href="#kela" data-open="kela">Siguiente: Kela</a>
+<button class="btn o" type="button" data-close>Cerrar</button>

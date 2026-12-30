@@ -11,4 +11,4 @@ De día estudio Full Stack en el ITS de Fermo, en Italia. De noche me pongo al d
 
 Busco un **stage como desarrollador** en un equipo donde pueda aprender de desarrolladores con más experiencia, trabajando en proyectos reales.
 
-<a class="btn" href="#gestionale" data-open="gestionale">Ver los proyectos</a><a class="btn o" href="#contatti" data-open="contatti">Escribime</a>
+<a class="btn" href="#gestionale" data-show="projects">Ver los proyectos</a><a class="btn o" href="#contatti" data-open="contatti">Escribime</a>

@@ -25,4 +25,4 @@ Fixing is half the job: 99 of the 382 commits are fixes. In July I ran a securit
 - SQLite database. Everything runs in Docker.
 - The AI agent connects to the same API, as one more user.
 
-<a class="btn" href="#agente" data-open="agente">Open: AI Agent</a><a class="btn o" href="#kela" data-open="kela">Next: Kela</a>
+<button class="btn o" type="button" data-close>Close</button>

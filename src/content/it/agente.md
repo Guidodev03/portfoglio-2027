@@ -38,4 +38,4 @@ Il proprietario è fuori, riceve una chiamata e un cliente chiede "libero dal 20
 
 Ho deciso io i limiti dell'agente: quali strumenti esistono e quali no, quando serve il "sì" del proprietario e da dove devono arrivare i prezzi. Poi l'ho misurato con compiti ripetuti, invece di fidarmi di una demo. Il codice nasce in **AI Pair Programming**, come il gestionale: l'LLM implementa, io definisco, rivedo e decido.
 
-<a class="btn" href="#kela" data-open="kela">Avanti: Kela</a>
+<button class="btn o" type="button" data-close>Chiudi</button>

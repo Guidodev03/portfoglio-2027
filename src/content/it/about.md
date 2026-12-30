@@ -11,4 +11,4 @@ Di giorno studio Full Stack all'ITS di Fermo. Di notte mi aggiorno sulle nuove t
 
 Cerco uno **stage come sviluppatore** in un team dove posso imparare da sviluppatori più esperti, lavorando su progetti veri.
 
-<a class="btn" href="#gestionale" data-open="gestionale">Vedi i progetti</a><a class="btn o" href="#contatti" data-open="contatti">Contattami</a>
+<a class="btn" href="#gestionale" data-show="projects">Vedi i progetti</a><a class="btn o" href="#contatti" data-open="contatti">Contattami</a>

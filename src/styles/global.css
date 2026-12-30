@@ -38,13 +38,14 @@ html.js .content{display:none}
 .ic:focus-visible{outline:none}.ic:focus-visible .lb{outline:2px solid var(--sel)}
 
 .dock{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));translate:-50% 0;display:flex;gap:8px;padding:8px;border-radius:20px;background:rgba(255,255,255,.5);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);z-index:900}
-.dock button{all:unset;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:transform .15s;position:relative}
-.dock button:hover,.dock button:focus-visible{transform:translateY(-6px) scale(1.08)}
-.dock button::after{content:attr(aria-label);position:absolute;bottom:58px;left:50%;translate:-50% 0;background:#111;color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
-.dock button:hover::after,.dock button:focus-visible::after{opacity:1}
+.dock button{all:unset;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:52px;cursor:pointer}
+.dock .tl{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;transition:transform .15s}
+.dock button:hover .tl,.dock button:focus-visible .tl{transform:translateY(-4px) scale(1.06)}
+.dock button:focus-visible{outline:none}.dock button:focus-visible .lb{outline:2px solid var(--sel);border-radius:4px}
+.dock .lb{font-size:11px;font-weight:500;line-height:1.2;color:#1d1d20;white-space:nowrap}
 .dock .sep{width:1px;background:rgba(0,0,0,.15);margin:6px 2px}
 
-.win{position:absolute;width:min(620px,calc(100vw - 32px));max-height:calc(100vh - 140px);display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.08);overflow:hidden;user-select:text;animation:pop .22s ease}
+.win{position:absolute;width:min(620px,calc(100vw - 32px));max-height:calc(100vh - 160px);display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.08);overflow:hidden;user-select:text;animation:pop .22s ease}
 @keyframes pop{from{opacity:0;transform:scale(.94)}}
 .win header{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f4f4f6;border-bottom:1px solid var(--line);cursor:grab;touch-action:none;user-select:none}
 .win header b{flex:1;text-align:center;font-size:13px;font-weight:600;margin-right:44px}
@@ -72,7 +73,7 @@ html.js .content{display:none}
 
 @media (max-width:700px){
 .name{font-size:24vw;top:36%}
-.win{left:8px!important;top:38px!important;width:calc(100vw - 16px);max-height:calc(100vh - 130px)}
+.win{left:8px!important;top:38px!important;width:calc(100vw - 16px);max-height:calc(100vh - 150px)}
 .win header{cursor:default}
 .hint{display:none}
 .bar .role,#clock{display:none}.bar{gap:14px}
@@ -89,3 +90,11 @@ html.js .content{display:none}
 .postit:focus-visible{outline:2px solid var(--sel);outline-offset:3px}
 @media (max-width:700px){.postit{right:16px;top:44px;width:156px;padding:10px 12px 12px;font-size:13px}.postit small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.postit{transition:none}}
+
+/* Nella pagina senza JS non ci sono finestre da chiudere */
+.content [data-close]{display:none}
+/* "Vedi i progetti": le icone dei progetti si illuminano sul desktop */
+.ic.hl .th{animation:hl 1.1s ease 2}
+.ic.hl .lb{background:var(--sel);color:#fff;text-shadow:none}
+@keyframes hl{50%{transform:translateY(-8px) scale(1.08);box-shadow:0 0 0 4px rgba(47,111,236,.45),0 8px 20px rgba(0,0,0,.18)}}
+@media (prefers-reduced-motion:reduce){.ic.hl .th{animation:none;box-shadow:0 0 0 4px rgba(47,111,236,.45)}.dock .tl{transition:none}}

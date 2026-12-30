@@ -24,7 +24,7 @@ export const ui: Record<Lang, UI> = {
     photoAlt: 'Foto di Guido',
     hint: 'Trascina le icone. Clic per aprire.',
     open: 'Apri', close: 'Chiudi',
-    dock: { about: 'Chi sono', note: 'Note: soft skill', contatti: 'Mail', cv: 'CV' },
+    dock: { about: 'Chi sono', note: 'Soft skill', contatti: 'Contatti', cv: 'CV' },
     icons: { gestionale: 'Gestionale Residence', agente: 'Agente IA', kela: 'Kela', portfolio: 'Questo portfolio', experiencia: 'Esperienza', note: 'Soft skill.txt', formazione: 'Formazione' },
   },
   es: {
@@ -38,7 +38,7 @@ export const ui: Record<Lang, UI> = {
     photoAlt: 'Foto de Guido',
     hint: 'Arrastrá los íconos. Clic para abrir.',
     open: 'Abrir', close: 'Cerrar',
-    dock: { about: 'Sobre mí', note: 'Notas: soft skills', contatti: 'Mail', cv: 'CV' },
+    dock: { about: 'Sobre mí', note: 'Soft skills', contatti: 'Contacto', cv: 'CV' },
     icons: { gestionale: 'Gestión Residence', agente: 'Agente IA', kela: 'Kela', portfolio: 'Este portfolio', experiencia: 'Experiencia', note: 'Soft skills.txt', formazione: 'Formación' },
   },
   en: {
@@ -52,7 +52,7 @@ export const ui: Record<Lang, UI> = {
     photoAlt: 'Photo of Guido',
     hint: 'Drag the icons. Click to open.',
     open: 'Open', close: 'Close',
-    dock: { about: 'About me', note: 'Notes: soft skills', contatti: 'Mail', cv: 'CV' },
+    dock: { about: 'About me', note: 'Soft skills', contatti: 'Contact', cv: 'CV' },
     icons: { gestionale: 'Residence App', agente: 'AI Agent', kela: 'Kela', portfolio: 'This portfolio', experiencia: 'Experience', note: 'Soft skills.txt', formazione: 'Education' },
   },
 };

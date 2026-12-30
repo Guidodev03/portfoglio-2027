@@ -34,6 +34,17 @@ desk.addEventListener('pointerdown', e => { if (e.target === desk || e.target.cl
 const wins = {};
 function bindOpeners(root) {
   root.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openWin(b.dataset.open); }));
+  root.querySelectorAll('[data-show="projects"]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); showProjects(); }));
+}
+function closeWin(id) { if (!wins[id]) return; wins[id].remove(); delete wins[id]; }
+// "Progetti": chiude le finestre e indica sul desktop le icone dei progetti, senza aprirne uno a caso
+let hlT;
+function showProjects() {
+  Object.keys(wins).forEach(closeWin);
+  const pr = ICONS.filter(ic => ic.el.hasAttribute('data-project'));
+  pr.forEach(ic => { ic.el.classList.remove('hl'); void ic.el.offsetWidth; ic.el.classList.add('hl'); });
+  if (pr[0]) pr[0].el.focus();
+  clearTimeout(hlT); hlT = setTimeout(() => pr.forEach(ic => ic.el.classList.remove('hl')), 3000);
 }
 function openWin(id) {
   if (wins[id]) { wins[id].style.zIndex = ++z; wins[id].querySelector('.x').focus(); return; }
@@ -48,9 +59,10 @@ function openWin(id) {
   desk.appendChild(w); wins[id] = w; w.style.zIndex = ++z;
   const n = Object.keys(wins).length - 1, W = w.offsetWidth, H = w.offsetHeight;
   w.style.left = clamp((innerWidth - W) / 2 + n * 28, 8, innerWidth - W - 8) + 'px';
-  w.style.top = clamp((innerHeight - H) / 2 - 20 + n * 24, 38, Math.max(38, innerHeight - H - 90)) + 'px';
+  w.style.top = clamp((innerHeight - H) / 2 - 20 + n * 24, 38, Math.max(38, innerHeight - H - 110)) + 'px';
   w.addEventListener('pointerdown', () => { w.style.zIndex = ++z; });
-  w.querySelector('.x').addEventListener('click', () => { w.remove(); delete wins[id]; });
+  w.querySelector('.x').addEventListener('click', () => closeWin(id));
+  bd.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeWin(id)));
   bindOpeners(bd);
   const hd = w.querySelector('header'); let sx, sy, ox, oy;
   hd.addEventListener('pointerdown', e => { if (phone() || e.target.classList.contains('x')) return; sx = e.clientX; sy = e.clientY; ox = w.offsetLeft; oy = w.offsetTop; hd.setPointerCapture(e.pointerId); });
@@ -62,7 +74,7 @@ bindOpeners(document.querySelector('.bar'));
 bindOpeners(document.querySelector('.dock'));
 const postit = desk.querySelector('.postit');
 if (postit) postit.addEventListener('click', () => openWin(postit.dataset.open));
-addEventListener('keydown', e => { if (e.key === 'Escape') { const top = Object.entries(wins).sort((a, b) => b[1].style.zIndex - a[1].style.zIndex)[0]; if (top) { top[1].remove(); delete wins[top[0]]; } } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { const top = Object.entries(wins).sort((a, b) => b[1].style.zIndex - a[1].style.zIndex)[0]; if (top) closeWin(top[0]); } });
 // Link diretti: /#agente apre la finestra dell'agente
 addEventListener('hashchange', () => openWin(location.hash.slice(1)));
 

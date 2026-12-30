@@ -25,4 +25,4 @@ Sistemare è metà del lavoro: 99 commit su 382 sono correzioni. A luglio ho fat
 - Database SQLite. Tutto gira in Docker.
 - L'agente IA si collega alla stessa API, come un utente in più.
 
-<a class="btn" href="#agente" data-open="agente">Apri: Agente IA</a><a class="btn o" href="#kela" data-open="kela">Avanti: Kela</a>
+<button class="btn o" type="button" data-close>Chiudi</button>
