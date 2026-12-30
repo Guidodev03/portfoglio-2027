@@ -98,3 +98,12 @@ html.js .content{display:none}
 .ic.hl .lb{background:var(--sel);color:#fff;text-shadow:none}
 @keyframes hl{50%{transform:translateY(-8px) scale(1.08);box-shadow:0 0 0 4px rgba(47,111,236,.45),0 8px 20px rgba(0,0,0,.18)}}
 @media (prefers-reduced-motion:reduce){.ic.hl .th{animation:none;box-shadow:0 0 0 4px rgba(47,111,236,.45)}.dock .tl{transition:none}}
+
+.marquee{position:absolute;z-index:8;border:1px solid rgba(47,111,236,.8);background:rgba(47,111,236,.15);border-radius:2px;pointer-events:none}
+/* CV: il PDF dentro la finestra */
+.pdf{display:none}
+.win.wide{width:min(860px,calc(100vw - 32px));height:calc(100vh - 160px)}
+.win.wide .bd{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}
+.win.wide .pdf{display:block;flex:1;min-height:0;margin-bottom:8px}
+.win.wide .pdf iframe{width:100%;height:100%;border:1px solid var(--line);border-radius:8px;background:#f4f4f6}
+.win.wide .nopdf{display:none}

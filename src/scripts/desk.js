@@ -3,7 +3,8 @@ const desk = document.getElementById('desk');
 // Le icone sono già nell'HTML (Desktop.astro): qui le posizioniamo e le rendiamo trascinabili.
 const ICONS = [...desk.querySelectorAll('.ic')].map(el => ({ el, id: el.dataset.icon, x: +el.dataset.x, y: +el.dataset.y }));
 const CLOSE = desk.dataset.close, LOCALE = desk.dataset.clock;
-let z = 100, sel = null;
+let z = 100;
+const sel = new Set();
 const phone = () => innerWidth < 700;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -27,8 +28,25 @@ function place(ic, i) {
   }
 }
 addEventListener('resize', () => ICONS.forEach(place));
-function select(b) { if (sel) sel.classList.remove('sel'); sel = b; if (b) b.classList.add('sel'); }
-desk.addEventListener('pointerdown', e => { if (e.target === desk || e.target.classList.contains('name')) select(null); });
+function select(b, add) { if (!add) { sel.forEach(x => x.classList.remove('sel')); sel.clear(); } if (b) { sel.add(b); b.classList.add('sel'); } }
+// Rettangolo di selezione: trascinando il mouse sullo sfondo, come su un desktop vero
+let mq = null;
+desk.addEventListener('pointerdown', e => {
+  if (e.target !== desk && !e.target.classList.contains('name')) return;
+  select(null);
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  mq = { x: e.clientX, y: e.clientY, el: document.createElement('div') };
+  mq.el.className = 'marquee'; desk.appendChild(mq.el);
+  desk.setPointerCapture(e.pointerId);
+});
+desk.addEventListener('pointermove', e => {
+  if (!mq) return;
+  const l = Math.min(mq.x, e.clientX), t = Math.min(mq.y, e.clientY), r = Math.max(mq.x, e.clientX), b = Math.max(mq.y, e.clientY);
+  Object.assign(mq.el.style, { left: l + 'px', top: t + 'px', width: r - l + 'px', height: b - t + 'px' });
+  ICONS.forEach(ic => { const q = ic.el.getBoundingClientRect(), hit = q.right > l && q.left < r && q.bottom > t && q.top < b; ic.el.classList.toggle('sel', hit); hit ? sel.add(ic.el) : sel.delete(ic.el); });
+});
+const endMq = () => { if (mq) { mq.el.remove(); mq = null; } };
+desk.addEventListener('pointerup', endMq); desk.addEventListener('pointercancel', endMq);
 
 // --- Finestre: il contenuto viene dagli <article> in <main>, indicizzabili dai motori di ricerca ---
 const wins = {};
@@ -56,6 +74,9 @@ function openWin(id) {
   w.querySelector('header b').textContent = title;
   const bd = w.querySelector('.bd');
   src.childNodes.forEach(n => bd.appendChild(n.cloneNode(true)));
+  // Il PDF si carica solo quando apri la finestra (su telefono restano i link: i PDF incorporati lì funzionano male)
+  const pdf = bd.querySelector('.pdf[data-src]');
+  if (pdf && !phone()) { w.classList.add('wide'); const f = document.createElement('iframe'); f.src = pdf.dataset.src + '#view=FitH'; f.title = title; pdf.appendChild(f); }
   desk.appendChild(w); wins[id] = w; w.style.zIndex = ++z;
   const n = Object.keys(wins).length - 1, W = w.offsetWidth, H = w.offsetHeight;
   w.style.left = clamp((innerWidth - W) / 2 + n * 28, 8, innerWidth - W - 8) + 'px';
