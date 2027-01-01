@@ -15,6 +15,8 @@ order: 5
 - Cada ventana es un archivo Markdown. Para sumar un proyecto escribo un `.md`, sin tocar el código.
 - Sin JavaScript se lee como una página normal, que es lo que ven los buscadores. Con JavaScript, ese mismo contenido se convierte en ventanas.
 - El escritorio es JavaScript puro, sin frameworks.
+- Se puede usar solo con el teclado, y respeta a quien prefiere menos animaciones.
+- La fuente y los archivos salen todos del sitio: ninguna petición a terceros.
 - SEO en los tres idiomas: hreflang, Open Graph, datos estructurados y sitemap.
 - Recuerda el idioma elegido y, si cambiás de idioma, mantiene abierta la misma ventana.
 

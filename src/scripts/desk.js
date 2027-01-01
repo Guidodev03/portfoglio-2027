@@ -14,8 +14,10 @@ ICONS.forEach((ic, i) => {
   let sx, sy, ox, oy, moved = false;
   b.addEventListener('pointerdown', e => { select(b); sx = e.clientX; sy = e.clientY; ox = b.offsetLeft; oy = b.offsetTop; moved = false; b.setPointerCapture(e.pointerId); b.style.zIndex = ++z; });
   b.addEventListener('pointermove', e => { if (sx == null) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.hypot(dx, dy) > 4) moved = true; if (moved) { b.style.left = clamp(ox + dx, 0, innerWidth - 118) + 'px'; b.style.top = clamp(oy + dy, 34, innerHeight - 160) + 'px'; ic.moved = true; } });
-  b.addEventListener('pointerup', () => { sx = null; if (!moved) openWin(ic.id); });
-  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openWin(ic.id); } });
+  b.addEventListener('pointerup', () => { sx = null; });
+  b.addEventListener('pointercancel', () => { sx = null; });
+  // "click" arriva da mouse, tocco, tastiera e lettori di schermo (questi ultimi con detail 0). Dopo un trascinamento non apre.
+  b.addEventListener('click', e => { if (!moved || e.detail === 0) openWin(ic.id); });
 });
 function place(ic, i) {
   if (ic.moved) return;
@@ -49,12 +51,22 @@ const endMq = () => { if (mq) { mq.el.remove(); mq = null; } };
 desk.addEventListener('pointerup', endMq); desk.addEventListener('pointercancel', endMq);
 
 // --- Finestre: il contenuto viene dagli <article> in <main>, indicizzabili dai motori di ricerca ---
-const wins = {};
+const wins = {}, openers = {};
+const topWin = () => Object.keys(wins).sort((a, b) => wins[b].style.zIndex - wins[a].style.zIndex)[0];
 function bindOpeners(root) {
   root.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openWin(b.dataset.open); }));
   root.querySelectorAll('[data-show="projects"]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); showProjects(); }));
 }
-function closeWin(id) { if (!wins[id]) return; wins[id].remove(); delete wins[id]; }
+// Chiudendo una finestra il focus torna a chi l'ha aperta; se non c'è più, alla finestra in primo piano o all'icona
+function closeWin(id) {
+  const w = wins[id]; if (!w) return;
+  const hadFocus = w.contains(document.activeElement);
+  w.remove(); delete wins[id];
+  const from = openers[id]; delete openers[id];
+  if (!hadFocus) return;
+  const next = from?.isConnected ? from : wins[topWin()]?.querySelector('.x') || ICONS.find(ic => ic.id === id)?.el || ICONS[0].el;
+  next.focus();
+}
 // "Progetti": chiude le finestre e indica sul desktop le icone dei progetti, senza aprirne uno a caso
 let hlT;
 function showProjects() {
@@ -64,14 +76,16 @@ function showProjects() {
   if (pr[0]) pr[0].el.focus();
   clearTimeout(hlT); hlT = setTimeout(() => pr.forEach(ic => ic.el.classList.remove('hl')), 3000);
 }
-function openWin(id) {
+function openWin(id, focus = true) {
   if (wins[id]) { wins[id].style.zIndex = ++z; wins[id].querySelector('.x').focus(); return; }
   const src = document.getElementById(id);
   if (!src || src.tagName !== 'ARTICLE') return;
+  const from = document.activeElement;
+  if (from && from !== document.body) openers[id] = from;
   const title = src.dataset.title;
   const w = document.createElement('section'); w.className = 'win'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', title);
-  w.innerHTML = `<header><button class="x" type="button" aria-label="${CLOSE}"></button><i class="d"></i><i class="d"></i><b></b></header><div class="bd doc"></div>`;
-  w.querySelector('header b').textContent = title;
+  w.innerHTML = `<div class="hd"><button class="x" type="button" aria-label="${CLOSE}"></button><i class="d"></i><i class="d"></i><b></b></div><div class="bd doc"></div>`;
+  w.querySelector('.hd b').textContent = title;
   const bd = w.querySelector('.bd');
   src.childNodes.forEach(n => bd.appendChild(n.cloneNode(true)));
   // Il PDF si carica solo quando apri la finestra (su telefono restano i link: i PDF incorporati lì funzionano male)
@@ -85,17 +99,17 @@ function openWin(id) {
   w.querySelector('.x').addEventListener('click', () => closeWin(id));
   bd.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeWin(id)));
   bindOpeners(bd);
-  const hd = w.querySelector('header'); let sx, sy, ox, oy;
+  const hd = w.querySelector('.hd'); let sx, sy, ox, oy;
   hd.addEventListener('pointerdown', e => { if (phone() || e.target.classList.contains('x')) return; sx = e.clientX; sy = e.clientY; ox = w.offsetLeft; oy = w.offsetTop; hd.setPointerCapture(e.pointerId); });
   hd.addEventListener('pointermove', e => { if (sx == null) return; w.style.left = clamp(ox + e.clientX - sx, -W + 120, innerWidth - 120) + 'px'; w.style.top = clamp(oy + e.clientY - sy, 32, innerHeight - 60) + 'px'; });
   hd.addEventListener('pointerup', () => { sx = null; });
-  w.querySelector('.x').focus();
+  if (focus) w.querySelector('.x').focus();
 }
 bindOpeners(document.querySelector('.bar'));
 bindOpeners(document.querySelector('.dock'));
 const postit = desk.querySelector('.postit');
 if (postit) postit.addEventListener('click', () => openWin(postit.dataset.open));
-addEventListener('keydown', e => { if (e.key === 'Escape') { const top = Object.entries(wins).sort((a, b) => b[1].style.zIndex - a[1].style.zIndex)[0]; if (top) closeWin(top[0]); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeWin(topWin()); });
 // Link diretti: /#agente apre la finestra dell'agente
 addEventListener('hashchange', () => openWin(location.hash.slice(1)));
 
@@ -113,5 +127,6 @@ tick(); setInterval(tick, 20000);
 // --- Finestra iniziale ---
 const start = location.hash.slice(1);
 if (start) openWin(start);
-else if (!phone()) setTimeout(() => openWin('about'), 2500);
+// Si apre da sola, quindi non ruba il focus né copre una finestra già aperta
+else if (!phone()) setTimeout(() => { if (!Object.keys(wins).length) openWin('about', false); }, 2500);
 }
