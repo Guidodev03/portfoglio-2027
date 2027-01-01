@@ -79,17 +79,6 @@ html.js .content{display:none}
 .flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 
-/* Video demo: i file vanno in public/video/ (agente.mp4/.jpg, gestionale.mp4/.jpg) */
-.video{margin:12px 0 16px}
-.video video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#121214;object-fit:contain}
-.video figcaption{font-size:12px;color:var(--mid);margin-top:6px}
-.postit{all:unset;box-sizing:border-box;position:absolute;right:max(4vw,24px);top:66px;z-index:6;width:200px;padding:16px 16px 18px;background:#ffe27a;color:#3b3000;box-shadow:0 10px 22px rgba(0,0,0,.14);rotate:2.5deg;cursor:pointer;font:600 16px/1.25 Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:6px;transition:rotate .2s}
-.postit small{font-weight:400;font-size:13px;color:#5a4a00}
-.postit:hover,.postit:focus-visible{rotate:0deg}
-.postit:focus-visible{outline:2px solid var(--sel);outline-offset:3px}
-@media (max-width:700px){.postit{right:16px;top:44px;width:156px;padding:10px 12px 12px;font-size:13px}.postit small{font-size:12px}}
-@media (prefers-reduced-motion:reduce){.postit{transition:none}}
-
 /* Pagine dei progetti (/it/kela/ …): una pagina normale, senza scrivania */
 .project .crumbs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;font-size:14px}
 .project .crumbs > a{color:var(--ink);font-weight:600;text-decoration:none}
@@ -103,3 +92,14 @@ html.js .content{display:none}
 .project .others ul{padding-left:18px;margin:0}
 .project .others a{color:var(--sel)}
 .proj-link{margin:14px 0 0;font-size:14px}.proj-link a{color:var(--sel)}
+
+/* Video demo: i file vanno in public/video/ (agente.mp4/.jpg, gestionale.mp4/.jpg) */
+.video{margin:12px 0 16px}
+.video video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#121214;object-fit:contain}
+.video figcaption{font-size:12px;color:var(--mid);margin-top:6px}
+.postit{all:unset;box-sizing:border-box;position:absolute;right:max(4vw,24px);top:66px;z-index:6;width:200px;padding:16px 16px 18px;background:#ffe27a;color:#3b3000;box-shadow:0 10px 22px rgba(0,0,0,.14);rotate:2.5deg;cursor:pointer;font:600 16px/1.25 Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:6px;transition:rotate .2s}
+.postit small{font-weight:400;font-size:13px;color:#5a4a00}
+.postit:hover,.postit:focus-visible{rotate:0deg}
+.postit:focus-visible{outline:2px solid var(--sel);outline-offset:3px}
+@media (max-width:700px){.postit{right:16px;top:44px;width:156px;padding:10px 12px 12px;font-size:13px}.postit small{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.postit{transition:none}}
