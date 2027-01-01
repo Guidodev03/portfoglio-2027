@@ -62,8 +62,7 @@ const jsonld = [
         <ul>{project.stack.map((s) => <li>{s}</li>)}</ul>
       </section>
       <p class="actions">
-        {project.demo && <a class="btn" href={project.demo} target="_blank" rel="noopener">{pu.demo}</a>}
-        <a class={project.demo ? 'btn o' : 'btn'} href={`/${lang}/#${project.id}`}>{pu.desk}</a>
+        <a class="btn o" href={`/${lang}/#${project.id}`}>{pu.desk}</a>
       </p>
     </article>
     <nav class="others" aria-labelledby="others-h">
