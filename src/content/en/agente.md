@@ -38,4 +38,4 @@ The owner is out, gets a phone call, and a customer asks “free from 20 to 27 D
 
 I decided the agent's limits: which tools exist and which don't, when the owner's “yes” is required and where prices must come from. Then I measured it with repeated tasks instead of trusting a demo. The code is written in **AI Pair Programming**, like the management app: the LLM implements, I define, review and decide.
 
-<a class="btn" href="#kela" data-open="kela">Next: Kela</a>
+<button class="btn o" type="button" data-close>Close</button>

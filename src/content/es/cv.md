@@ -5,6 +5,8 @@ order: 10
 
 ## CV.pdf
 
-Mi currículum en PDF.
+<p class="nopdf">Mi currículum en PDF.</p>
 
-<a href="/cvGuidoVerini-es.pdf" download>Descargar CV</a> · <a href="/cvGuidoVerini-es.pdf" target="_blank" rel="noopener">Ver en el navegador</a>
+<div class="pdf" data-src="/cvGuidoVerini-es.pdf"></div>
+
+<a class="btn" href="/cvGuidoVerini-es.pdf" download>Descargar CV</a><a class="btn o nopdf" href="/cvGuidoVerini-es.pdf" target="_blank" rel="noopener">Ver en el navegador</a><button class="btn o" type="button" data-close>Cerrar</button>

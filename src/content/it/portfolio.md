@@ -22,4 +22,4 @@ order: 5
 
 Ho deciso io cosa raccontare e come. L'IA, in **AI Pair Programming** come negli altri progetti, mi ha aiutato a scrivere il codice e a rivedere i testi nelle tre lingue.
 
-<a class="btn" href="#gestionale" data-open="gestionale">Torna al primo progetto</a><a class="btn o" href="#contatti" data-open="contatti">Scrivimi</a>
+<a class="btn" href="https://github.com/Guidodev03/portfoglio-2027" target="_blank" rel="noopener">Apri il codice su GitHub</a><button class="btn o" type="button" data-close>Chiudi</button>

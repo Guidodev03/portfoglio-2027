@@ -22,4 +22,4 @@ order: 5
 
 I decided what to say and how. The AI, in **AI Pair Programming** as in my other projects, helped me write the code and review the texts in all three languages.
 
-<a class="btn" href="#gestionale" data-open="gestionale">Back to the first project</a><a class="btn o" href="#contatti" data-open="contatti">Get in touch</a>
+<a class="btn" href="https://github.com/Guidodev03/portfoglio-2027" target="_blank" rel="noopener">See the code on GitHub</a><button class="btn o" type="button" data-close>Close</button>

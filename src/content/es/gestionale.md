@@ -26,4 +26,4 @@ Arreglar es la mitad del trabajo: 99 de los 382 commits son correcciones. En jul
 - Base de datos SQLite. Todo corre en Docker.
 - El agente IA se conecta a la misma API, como un usuario más.
 
-<a class="btn" href="#agente" data-open="agente">Abrir: Agente IA</a><a class="btn o" href="#kela" data-open="kela">Siguiente: Kela</a>
+<button class="btn o" type="button" data-close>Cerrar</button>

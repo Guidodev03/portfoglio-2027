@@ -36,4 +36,4 @@ Ogni persona trascrive **la propria voce** sul proprio dispositivo e il testo ar
 
 L'ho progettata partendo da quello che mia nonna riesce a vedere, e decido io cosa deve succedere e cosa no. Le modifiche grandi le ho lavorate a strati: idea, piano, agenti che implementano e altri che revisionano, e alla fine una PR che rivedo io. Niente va in produzione senza quella revisione, anche con i test verdi. Per le modifiche visive ho preparato uno script con Playwright che fotografa l'app nei 4 schemi di colore e misura pulsanti troppo piccoli ed errori in console. Il codice nasce in **AI Pair Programming**: l'IA implementa, io definisco, reviso e decido.
 
-<a class="btn" href="https://nonna.company" target="_blank" rel="noopener">Prova Kela</a><a class="btn o" href="#portfolio" data-open="portfolio">Avanti: questo portfolio</a>
+<a class="btn" href="https://nonna.company" target="_blank" rel="noopener">Prova Kela</a><button class="btn o" type="button" data-close>Chiudi</button>
