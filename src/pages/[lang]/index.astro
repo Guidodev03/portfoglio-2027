@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Desktop from '../../components/Desktop.astro';
 import { LANGS, ui, type Lang } from '../../i18n';
+import { PROJECTS, projectUi } from '../../data/projects';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -24,7 +25,10 @@ const windows = Object.entries(files)
       {LANGS.map((l) => <a href={`/${l}/`} hreflang={l} lang={l} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{ui[l].label}</a>)}
     </nav>
     {windows.map(({ id, title, Content }) => (
-      <article id={id} class="doc" data-title={title}><Content /></article>
+      <article id={id} class="doc" data-title={title}>
+        <Content />
+        {PROJECTS.some((p) => p.id === id) && <p class="proj-link"><a href={`/${lang}/${id}/`}>{projectUi[lang].page} →</a></p>}
+      </article>
     ))}
   </main>
 </Base>

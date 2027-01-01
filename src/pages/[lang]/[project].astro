@@ -1,0 +1,74 @@
+---
+// Una pagina vera per ogni progetto e lingua, così Google e gli assistenti IA trovano
+// il progetto e il suo stack senza dover aprire le finestre della scrivania.
+import Base from '../../layouts/Base.astro';
+import { LANGS, ui, type Lang } from '../../i18n';
+import { PROJECTS, projectUi } from '../../data/projects';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => PROJECTS.map((p) => ({ params: { lang, project: p.id } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const project = PROJECTS.find((p) => p.id === Astro.params.project)!;
+const t = ui[lang];
+const pu = projectUi[lang];
+const site = Astro.site!;
+const url = (p: string) => new URL(p, site).href;
+
+const files = import.meta.glob('../../content/*/*.md', { eager: true }) as Record<string, any>;
+const mod = files[`../../content/${lang}/${project.id}.md`];
+const name: string = mod.frontmatter.title;
+const Content = mod.Content;
+const pageUrl = url(`/${lang}/${project.id}/`);
+const others = PROJECTS.filter((p) => p.id !== project.id).map((p) => ({ id: p.id, name: files[`../../content/${lang}/${p.id}.md`].frontmatter.title }));
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': `${pageUrl}#project`,
+    name,
+    description: project.description[lang],
+    url: pageUrl,
+    inLanguage: lang,
+    author: { '@id': url('/#guido') },
+    creator: { '@id': url('/#guido') },
+    keywords: project.stack.join(', '),
+    ...(project.demo ? { sameAs: project.demo } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Guido Verini', item: url(`/${lang}/`) },
+      { '@type': 'ListItem', position: 2, name, item: pageUrl },
+    ],
+  },
+];
+---
+<Base lang={lang} path={`${project.id}/`} title={`${name} – Guido Verini, Full Stack Developer`} description={project.description[lang]} jsonld={jsonld} desk={false}>
+  <main class="content project">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={`/${lang}/`}>Guido Verini · {t.role}</a>
+      <span class="langs plain">
+        {LANGS.map((l) => <a href={`/${l}/${project.id}/`} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>{ui[l].label}</a>)}
+      </span>
+    </nav>
+    <article class="doc">
+      <Content />
+      <section class="stack" aria-labelledby="stack-h">
+        <h3 id="stack-h">{pu.stack}</h3>
+        <ul>{project.stack.map((s) => <li>{s}</li>)}</ul>
+      </section>
+      <p class="actions">
+        {project.demo && <a class="btn" href={project.demo} target="_blank" rel="noopener">{pu.demo}</a>}
+        <a class={project.demo ? 'btn o' : 'btn'} href={`/${lang}/#${project.id}`}>{pu.desk}</a>
+      </p>
+    </article>
+    <nav class="others" aria-labelledby="others-h">
+      <h2 id="others-h">{pu.others}</h2>
+      <ul>{others.map((o) => <li><a href={`/${lang}/${o.id}/`}>{o.name}</a></li>)}</ul>
+    </nav>
+  </main>
+</Base>
