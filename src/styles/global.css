@@ -80,6 +80,20 @@ html.js .content{display:none}
 .flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 
+/* Pagine dei progetti (/it/kela/ …): una pagina normale, senza scrivania */
+.project .crumbs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;font-size:14px}
+.project .crumbs > a{color:var(--ink);font-weight:600;text-decoration:none}
+.project .crumbs .langs.plain{margin:0}
+.project .doc a[data-open]{display:none} /* i pulsanti che aprono finestre servono solo sulla scrivania */
+.project .stack ul{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px}
+.project .stack li{margin:0;padding:3px 10px;border-radius:999px;background:#f1f1f3;color:var(--ink);font-size:13px;font-weight:500}
+.project .actions{margin:16px 0 0}
+.project .others{padding:0 6px}
+.project .others h2{font-size:15px;margin:0 0 6px}
+.project .others ul{padding-left:18px;margin:0}
+.project .others a{color:var(--sel)}
+.proj-link{margin:14px 0 0;font-size:14px}.proj-link a{color:var(--sel)}
+
 /* Video demo: i file vanno in public/video/ (agente.mp4/.jpg, gestionale.mp4/.jpg) */
 .video{margin:12px 0 16px}
 .video video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#121214;object-fit:contain}

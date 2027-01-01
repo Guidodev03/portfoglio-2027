@@ -2,12 +2,23 @@
 import '../styles/global.css';
 import { LANGS, ui, type Lang } from '../i18n';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props {
+  lang: Lang;
+  // Per le pagine dei progetti: percorso dopo la lingua (es. 'kela/'), titolo, descrizione e JSON-LD extra.
+  path?: string;
+  title?: string;
+  description?: string;
+  jsonld?: object[];
+  // false = pagina normale da leggere, senza la scrivania (il contenuto resta visibile anche con JS).
+  desk?: boolean;
+}
+const { lang, path = '', title, description, jsonld = [], desk = true } = Astro.props;
 const t = ui[lang];
 const site = Astro.site!;
 const url = (p: string) => new URL(p, site).href;
-const canonical = url(`/${lang}/`);
+const canonical = url(`/${lang}/${path}`);
+const pageTitle = title ?? t.title;
+const pageDescription = description ?? t.description;
 const ogImage = url('/og-image.png');
 
 const person = {
@@ -34,33 +45,33 @@ const person = {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script is:inline>document.documentElement.classList.add('js')</script>
+{desk && <script is:inline>document.documentElement.classList.add('js')</script>}
 
-<title>{t.title}</title>
-<meta name="description" content={t.description}>
+<title>{pageTitle}</title>
+<meta name="description" content={pageDescription}>
 <meta name="author" content="Guido Daniel Verini">
 <link rel="canonical" href={canonical}>
-{LANGS.map((l) => <link rel="alternate" hreflang={l} href={url(`/${l}/`)}>)}
-<link rel="alternate" hreflang="x-default" href={url('/')}>
+{LANGS.map((l) => <link rel="alternate" hreflang={l} href={url(`/${l}/${path}`)}>)}
+<link rel="alternate" hreflang="x-default" href={url(path ? `/it/${path}` : '/')}>
 <meta name="theme-color" content="#d9d9dc">
 <link rel="icon" href="/favicon.jpeg" type="image/jpeg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<meta property="og:type" content="profile">
+<meta property="og:type" content={path ? 'article' : 'profile'}>
 <meta property="og:locale" content={t.ogLocale}>
 {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ui[l].ogLocale}>)}
 <meta property="og:site_name" content="Guido Daniel Verini">
-<meta property="og:title" content={t.ogTitle}>
-<meta property="og:description" content={t.ogDescription}>
+<meta property="og:title" content={title ?? t.ogTitle}>
+<meta property="og:description" content={description ?? t.ogDescription}>
 <meta property="og:url" content={canonical}>
 <meta property="og:image" content={ogImage}>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content={t.photoAlt}>
-<meta property="profile:first_name" content="Guido">
-<meta property="profile:last_name" content="Verini">
+{!path && <><meta property="profile:first_name" content="Guido"><meta property="profile:last_name" content="Verini"></>}
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" set:html={JSON.stringify(person)} />
+{jsonld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
