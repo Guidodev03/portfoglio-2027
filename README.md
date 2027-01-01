@@ -34,6 +34,7 @@ Under the hood it's deliberately small: **two dependencies** (Astro and its site
 | 🤖 **AI agent on Telegram** | Answers with the real data from the management app and asks the owner for a "yes" before acting. Python, FastAPI, Gemma running locally with Ollama, or Claude via API. 27/27 on a 9-task × 3-run benchmark. |
 | 💬 **Kela** | Video calls with large, high-contrast live captions for deaf or low-vision people, built for my grandmother. Next.js, Supabase, Daily.co, Deepgram. [Demo](https://nonna.company) |
 | 🖥️ **This portfolio** | The site you're looking at. |
+| 💻 **Code** | Direct links to my public repositories, including [Il Pianerottolo](https://github.com/Guidodev03/condominiumSystem) and [DevOps CI/CD Lab](https://github.com/Guidodev03/devops-cicd-lab). |
 | 📄 Experience, education, notes, CV, contacts | The rest of the desktop. |
 
 ## How it works
@@ -45,6 +46,27 @@ Under the hood it's deliberately small: **two dependencies** (Astro and its site
 - **Mobile-friendly.** On phones the icons snap into a grid and windows open full width.
 - **SEO and GEO.** hreflang, Open Graph, JSON-LD `Person` data, a sitemap and an [`llms.txt`](public/llms.txt) for AI assistants.
 
+## Performance and accessibility
+
+Lighthouse 13 scores the Italian page 100 in Performance, Accessibility, Best Practices and SEO, on mobile and desktop. On a local production build with Lighthouse's simulated mobile connection, the largest element is painted in 0.8 s.
+
+What keeps it that way:
+
+- **No third-party requests.** Inter is a single variable font file served by the site and preloaded; Astro generates the fallback.
+- **Videos load on demand.** The demos use `preload="none"` and the CV PDF is only fetched when its window opens.
+- **Keyboard first-class.** Every icon is a real `<button>`. `Enter` opens a window, `Esc` closes the front one, and focus goes back to whatever opened it.
+- **Comfortable targets.** Every control on the desktop is at least 24 × 24 px, and the close button is 44 × 44 px on touch screens.
+- **Reduced motion.** Window, icon and dock animations switch off with `prefers-reduced-motion`.
+
+No WCAG A/AA violations found by [axe-core](https://github.com/dequelabs/axe-core) on the desktop or with any project window open, at 1280 px and 390 px. Automated checks don't cover everything: I haven't tested it with a full screen reader session yet.
+
+To measure it yourself:
+
+```bash
+npm run build && npm run preview
+npx lighthouse http://localhost:4321/it/ --view
+```
+
 ## Project structure
 
 ```text
@@ -54,6 +76,7 @@ src/
 │   └── [lang]/index.astro   # one page per language
 ├── components/Desktop.astro # menu bar, icons, dock
 ├── layouts/Base.astro       # <head>: SEO, Open Graph, JSON-LD
+├── assets/fonts/            # Inter, self-hosted
 ├── content/{it,es,en}/*.md  # one Markdown file = one window
 ├── data/icons.ts            # icon positions and SVG thumbnails
 ├── i18n.ts                  # UI strings in three languages
@@ -101,4 +124,4 @@ I'm a Full Stack Developer student at ITS Smart Academy (Fermo, Italy) and I'm *
 
 ## License
 
-The code is [MIT](LICENSE): feel free to learn from it or use the desktop as a starting point. My personal content (texts, photos, CVs, videos and logo) is not included in that license; see [LICENSE](LICENSE) for details.
+The code is [MIT](LICENSE): feel free to learn from it or use the desktop as a starting point. My personal content (texts, photos, CVs, videos and logo) is not included in that license; see [LICENSE](LICENSE) for details. The Inter font is under the [SIL Open Font License](src/assets/fonts/OFL.txt).

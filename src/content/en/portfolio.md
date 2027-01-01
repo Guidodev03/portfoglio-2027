@@ -15,6 +15,8 @@ order: 5
 - Every window is a Markdown file. To add a project I write a `.md`, without touching the code.
 - Without JavaScript it reads as a normal page, which is what search engines see. With JavaScript, the same content turns into windows.
 - The desktop is plain JavaScript, no frameworks.
+- It works with just a keyboard, and respects people who prefer less motion.
+- The font and every file come from the site itself: no third-party requests.
 - SEO in all three languages: hreflang, Open Graph, structured data and a sitemap.
 - It remembers your language and, if you switch, keeps the same window open.
 

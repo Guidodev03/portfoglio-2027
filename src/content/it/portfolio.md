@@ -15,6 +15,8 @@ order: 5
 - Ogni finestra è un file Markdown. Per aggiungere un progetto scrivo un `.md`, senza toccare il codice.
 - Senza JavaScript si legge come una pagina normale, che è quello che vedono i motori di ricerca. Con JavaScript, lo stesso contenuto diventa finestre.
 - La scrivania è JavaScript puro, senza framework.
+- Si usa anche solo con la tastiera, e rispetta chi preferisce meno animazioni.
+- Font e file arrivano tutti dal sito: nessuna richiesta a terzi.
 - SEO nelle tre lingue: hreflang, Open Graph, dati strutturati e sitemap.
 - Ricorda la lingua scelta e, se cambi lingua, tiene aperta la stessa finestra.
 
